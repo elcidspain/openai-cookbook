@@ -1,0 +1,9 @@
+{
+  "task": "Run AUMARA revenue shadow",
+  "propertyId": 324882,
+  "mode": "read-only",
+  "horizonDays": 120,
+  "requestedAt": "2026-09-22T07:14:00Z",
+  "revision": 2,
+  "reason": "validate workflow_run shadow-to-apply-to-guard chain"
+}

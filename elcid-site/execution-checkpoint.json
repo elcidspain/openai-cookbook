@@ -1,0 +1,38 @@
+{
+  "objective": "Replace the public EL CID telephone with WhatsApp-only contact +34 622 914 323 on elcid-site live pages.",
+  "status": "complete",
+  "scope": {
+    "allowed": [
+      "elcid-site/index.html",
+      "elcid-site/site.js",
+      "elcid-site/styles.css",
+      "elcid-site/legal.html",
+      "elcid-site/llms.txt",
+      "elcid-site/index.md",
+      "elcid-site/execution-checkpoint.json"
+    ],
+    "exclusions": [
+      "vercel.json 410 rules and catch-all",
+      "folders outside elcid-site, including api/elcid-mcp.js and api/elcid-a2a.js",
+      "privacy.html and cookies.html have no telephone number",
+      "no tel: links"
+    ]
+  },
+  "evidence": {
+    "old_number": "+34 966 579 970",
+    "inspected": [
+      "elcid-site/index.html",
+      "elcid-site/legal.html",
+      "elcid-site/privacy.html",
+      "elcid-site/cookies.html",
+      "elcid-site/llms.txt",
+      "elcid-site/index.md",
+      "elcid-site/site.js"
+    ],
+    "reused": "clean main at 0eaeea8d; no prior branch, PR, or checkpoint for this contact change"
+  },
+  "changes": "Telephone spots now show https://wa.me/34622914323 with the language note. JSON-LD telephone is +34 622 914 323 plus a ContactPoint.",
+  "tests": "python3 elcid-site/check_site.py PASS. Production curl after merge commit b5496d9a on deployment dpl_9MrdEYbkAqef65b3SbvDivHfpW7F: / 200 contains 34622914323, both notes, no tel: and no old number; /legal.html 200 contains the WhatsApp link and Spanish note; /llms.txt and Accept:text/markdown / 200 contain the English note; /privacy.html and /cookies.html 200 have no telephone; /about-us 410.",
+  "stop_condition": "Reached. Production contact pages show the WhatsApp-only number and note. Old number and tel: links are gone. /about-us returns 410.",
+  "recovery_point": "main merge commit b5496d9a via PR https://github.com/elcidspain/openai-cookbook/pull/169. api/elcid-mcp.js and api/elcid-a2a.js were excluded and still contain telephone +34966579970."
+}

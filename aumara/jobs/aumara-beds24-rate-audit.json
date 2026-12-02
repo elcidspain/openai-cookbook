@@ -1,0 +1,17 @@
+{
+  "task": "AUMARA Beds24 rate architecture audit",
+  "propertyId": 324882,
+  "requestedAt": "2026-09-22T07:20:00Z",
+  "scope": [
+    "roomTypes",
+    "roomUnits",
+    "dependentRoomLinks",
+    "bookingAssignmentLinks",
+    "dailyPriceSetup",
+    "rates",
+    "rateLinks"
+  ],
+  "mode": "read-only",
+  "revision": 3,
+  "reason": "unwrap legacy getProperty and inspect real units"
+}
