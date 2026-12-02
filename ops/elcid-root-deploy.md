@@ -1,8 +1,8 @@
 # EL CID root deployment evidence
 
-- Checked UTC: 2026-10-03T16:06:50Z
-- Source commit: b5496d9a18e73342fbc28f26f498ead1d78875be
-- Run: https://github.com/elcidspain/openai-cookbook/actions/runs/37135626051
+- Checked UTC: 2026-10-07T16:16:36Z
+- Source commit: 94e4754ff642b22c4586d79e46c47dd19cf53516
+- Run: https://github.com/elcidspain/openai-cookbook/actions/runs/37650672876
 - Secret check: **failure**
 - WordPress backup: **skipped**
 - FTP publish: **skipped**

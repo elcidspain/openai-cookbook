@@ -1,3 +1,5 @@
+import { quoteElCidAvailability } from "./elcid-live-availability.js";
+
 const PROTOCOL_VERSION = "2025-06-18";
 
 const guestGuideSchema = {
@@ -36,6 +38,18 @@ const bookingIntentSchema = {
   additionalProperties: false
 };
 
+const liveQuoteSchema = {
+  type: "object",
+  properties: {
+    checkIn: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+    checkOut: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+    adults: { type: "integer", minimum: 1, maximum: 20 },
+    children: { type: "integer", minimum: 0, maximum: 20 }
+  },
+  required: ["checkIn", "checkOut"],
+  additionalProperties: false
+};
+
 const tools = [
   {
     name: "elcid_guest_guide",
@@ -47,15 +61,23 @@ const tools = [
   {
     name: "elcid_booking_options",
     title: "EL CID booking and contact options",
-    description: "Accept a guest booking intent and return the authoritative public booking/contact routes. This tool does not check live inventory or price and never creates or modifies a reservation.",
+    description: "Return EL CID direct Beds24 booking route and Booking.com alternative with guest intent. Read-only; never creates or modifies a reservation, never claims a price or payment.",
     inputSchema: bookingIntentSchema,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "elcid_live_availability",
+    title: "EL CID live availability and published stay quote",
+    description: "Read live Beds24 dates, available room types and published stay totals for EL CID Country Club. Read-only: it does not hold or create a reservation, collect payment or override final checkout terms.",
+    inputSchema: liveQuoteSchema,
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true }
   }
 ];
 
 const bookingOptions = {
   property: "EL CID Country Club",
   location: "Carrer Rincón del Silencio, 3, 03759 Benidoleig, Alicante, Spain",
+  directBooking: "https://beds24.com/booking2.php?propid=324903",
   booking: "https://www.booking.com/hotel/es/el-cid-country-club.html",
   whatsapp: "https://wa.me/34622914323",
   telephone: "+34966579970",
@@ -118,7 +140,7 @@ function error(res, id, code, message, status = 200) {
   res.status(status).json({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 }
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   setHeaders(res);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") {
@@ -166,7 +188,7 @@ export default function handler(req, res) {
         availabilityChecked: false,
         priceChecked: false,
         restaurantTimesChecked: false,
-        nextStep: "Use the public booking route for live availability, price and reservation-specific conditions. Use EL CID WhatsApp/email for dining times, current menus or private-table confirmation.",
+        nextStep: "Use the directBooking Beds24 route first for dates, live prices and guest checkout. The booking field is the Booking.com alternative. Guests must complete checkout; this tool never creates or charges a reservation. Use WhatsApp/email for dining times, menus or private-table confirmation.",
         identity
       };
       return result(res, id, {
@@ -174,6 +196,21 @@ export default function handler(req, res) {
         structuredContent: value,
         isError: false
       });
+    }
+    if (params?.name === "elcid_live_availability") {
+      try {
+        const input = params?.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments) ? params.arguments : {};
+        const allowed = new Set(["checkIn", "checkOut", "adults", "children"]);
+        if (Object.keys(input).some(key => !allowed.has(key))) throw new Error("Unsupported quote argument");
+        const value = await quoteElCidAvailability(input);
+        return result(res, id, {
+          content: [{ type: "text", text: JSON.stringify(value) }],
+          structuredContent: value,
+          isError: false,
+        });
+      } catch (err) {
+        return error(res, id, -32602, err instanceof Error ? err.message : "Quote unavailable");
+      }
     }
     return error(res, id, -32602, `Unknown tool: ${String(params?.name ?? "")}`);
   }

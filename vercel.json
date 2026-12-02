@@ -1,19 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node scripts/generate-elcid-oauth-key.mjs",
-  "redirects": [
-    {
-      "source": "/aumara",
-      "destination": "https://www.aumara.me/",
-      "permanent": true
-    },
-    {
-      "source": "/aumara/",
-      "destination": "https://www.aumara.me/",
-      "permanent": true
-    }
-  ],
+  "buildCommand": "node scripts/configure-elcid-analytics.mjs && node scripts/generate-elcid-oauth-key.mjs",
   "routes": [
+    {
+      "src": "^/.*$",
+      "has": [
+        {
+          "type": "host",
+          "value": "staff.elcidspain.com"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
     {
       "src": "^/(?:about-us|terms-conditions|en-gb/rooms|nuestra-historia|restaurant-menu|es-es/booking|experiences|wine-club|terroirs|demo-design-system|shop|ru-ru|product-category|product)(?:/.*)?$",
       "status": 410,
@@ -40,6 +41,44 @@
         "X-Robots-Tag": "noindex"
       },
       "dest": "/elcid-site/gone.txt"
+    },
+    {
+      "src": "^/es(?:/.*)?$",
+      "status": 301,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "^/staff/?$",
+      "dest": "/staff/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "src": "^/staff/(index\\.html|styles\\.css|app\\.js|bootfix231\\.js|patch\\.js|legacy\\.js|planner23-guard\\.js|planner23\\.js|planner23-unguard\\.js|booking-push\\.js|sw\\.js|manifest\\.webmanifest|icon\\.svg|fix\\.html)$",
+      "dest": "/staff/$1",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "src": "^/staff206/?$",
+      "dest": "/staff206/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "src": "^/staff206/(index\\.html|push\\.js|sw\\.js|manifest\\.webmanifest|icon\\.svg)$",
+      "dest": "/staff206/$1",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-cache"
+      }
     },
     {
       "src": "^/(.*)/$",
@@ -79,6 +118,15 @@
       "dest": "/elcid-site/index.html"
     },
     {
+      "src": "^/(en|de|fr|nl|ru|it)$",
+      "headers": {
+        "Content-Language": "$1",
+        "Content-Signal": "ai-train=no, search=yes, ai-input=yes",
+        "Link": "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+      },
+      "dest": "/elcid-site/$1/index.html"
+    },
+    {
       "src": "^/mcp$",
       "dest": "/api/elcid-mcp"
     },
@@ -107,6 +155,10 @@
       "dest": "/api/elcid-oauth-token"
     },
     {
+      "src": "^/api/availability$",
+      "dest": "/api/elcid-live-availability"
+    },
+    {
       "src": "^/api/agent/protected$",
       "dest": "/api/elcid-agent-protected"
     },
@@ -115,7 +167,25 @@
       "dest": "/api/elcid-api-catalog"
     },
     {
-      "src": "^/(styles\\.css|site\\.js|official-logo\\.svg|legal\\.html|privacy\\.html|cookies\\.html|robots\\.txt|sitemap\\.xml|llms\\.txt|auth\\.md)$",
+      "src": "^/(?:legal\\.html|privacy\\.html|cookies\\.html|google13769a27c43ffe0b\\.html)$",
+      "headers": {
+        "Content-Signal": "ai-train=no, search=yes, ai-input=yes"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(google13769a27c43ffe0b\\.html)$",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
+      "dest": "/elcid-site/$1"
+    },
+    {
+      "src": "^/cookie-policy$",
+      "dest": "/elcid-site/cookies.html"
+    },
+    {
+      "src": "^/(styles\\.css|site\\.js|official-logo\\.svg|legal\\.html|privacy\\.html|cookies\\.html|robots\\.txt|sitemap\\.xml|llms\\.txt|auth\\.md|88ac8299a121242d68bce3a6dc125683\\.txt)$",
       "dest": "/elcid-site/$1"
     },
     {
@@ -128,10 +198,6 @@
       "headers": {
         "Location": "https://www.aumara.me/"
       }
-    },
-    {
-      "src": "^/staff/?$",
-      "dest": "/staff/index.html"
     },
     {
       "src": "^/.*$",
