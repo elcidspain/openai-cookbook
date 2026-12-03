@@ -1,4 +1,4 @@
-import { quoteElCidAvailability } from "./elcid-live-availability.js";
+import { ELCID_AGENT_BOOKING_URL, quoteElCidAvailability } from "./elcid-live-availability.js";
 
 const PROTOCOL_VERSION = "2025-06-18";
 
@@ -77,7 +77,7 @@ const tools = [
 const bookingOptions = {
   property: "EL CID Country Club",
   location: "Carrer Rincón del Silencio, 3, 03759 Benidoleig, Alicante, Spain",
-  directBooking: "https://beds24.com/booking2.php?propid=324903",
+  directBooking: ELCID_AGENT_BOOKING_URL,
   booking: "https://www.booking.com/hotel/es/el-cid-country-club.html",
   whatsapp: "https://wa.me/34622914323",
   telephone: "+34966579970",

@@ -1,8 +1,10 @@
+import { ELCID_AGENT_BOOKING_URL, quoteElCidAvailability } from "./elcid-live-availability.js";
+
 const HOTEL = {
   name: "EL CID Country Club",
   location: "Carrer Rincón del Silencio, 3, 03759 Benidoleig, Alicante, Spain",
   website: "https://www.elcidspain.com/",
-  directBooking: "https://beds24.com/booking2.php?propid=324903",
+  directBooking: ELCID_AGENT_BOOKING_URL,
   booking: "https://www.booking.com/hotel/es/el-cid-country-club.html",
   whatsapp: "https://wa.me/34622914323",
   telephone: "+34966579970",
@@ -53,7 +55,7 @@ function textFor(params) {
   return `${base} ${identity.notMexico} ${identity.aumara} Canonical site: ${HOTEL.website}.`;
 }
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   setHeaders(res);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") {
@@ -67,7 +69,37 @@ export default function handler(req, res) {
   }
 
   const id = body?.id ?? null;
-  if (body?.method === "SendMessage" || body?.method === "message/send") {
+  const bookingSkill = body?.method === "skills/find-elcid-booking";
+  if (bookingSkill || body?.method === "SendMessage" || body?.method === "message/send") {
+    const params = body.params;
+    const messageParts = Array.isArray(params?.message?.parts) ? params.message.parts : [];
+    const stay = messageParts.find(part => part?.kind === "data")?.data ?? params;
+    const query = JSON.stringify(params ?? "").toLowerCase();
+    let text = textFor(params);
+    let directBooking = HOTEL.directBooking;
+    let quote;
+    if ((stay?.checkIn !== undefined || stay?.checkOut !== undefined) && !/aumara|mexic|mazatl|sinaloa/.test(query)) {
+      try {
+        const { checkIn, checkOut, adults, children } = stay;
+        quote = await quoteElCidAvailability({ checkIn, checkOut, adults, children });
+      } catch (error) {
+        const invalid = error instanceof Error && /must be|valid date/.test(error.message);
+        if (invalid) {
+          return res.status(400).json({ jsonrpc: "2.0", id, error: { code: -32602, message: error.message } });
+        }
+        text = `EL CID live prices are temporarily unavailable. Check your dates and party directly in Beds24: ${directBooking}`;
+      }
+      if (quote) {
+        const offers = quote.inventory.filter(room => room.checkoutUrl && room.stayTotal > 0 && room.currency === "EUR");
+        quote = { ...quote, inventory: offers };
+        directBooking = offers[0]?.checkoutUrl ?? quote.allAvailabilityUrl;
+        text = offers.length
+          ? `EL CID live prices for ${quote.checkIn} to ${quote.checkOut}: ${offers.map(room => `${room.name}: €${room.stayTotal} total. Book: ${room.checkoutUrl}`).join(" ")}`
+          : `No published EL CID rate is available for the requested dates and party. Check other dates in Beds24: ${directBooking}`;
+      }
+    } else if (bookingSkill && !/aumara|mexic|mazatl|sinaloa/.test(query)) {
+      text = textFor("book");
+    }
     return res.status(200).json({
       jsonrpc: "2.0",
       id,
@@ -75,14 +107,14 @@ export default function handler(req, res) {
         kind: "message",
         messageId: `elcid-${Date.now()}`,
         role: "agent",
-        parts: [{ kind: "text", text: textFor(body?.params) }],
+        parts: [...(quote ? [{ kind: "data", data: quote }] : []), { kind: "text", text }],
         metadata: {
           canonical: HOTEL.website,
           booking: HOTEL.booking,
-          directBooking: HOTEL.directBooking,
+          directBooking,
           identity,
-          availabilityChecked: false,
-          priceChecked: false,
+          availabilityChecked: Boolean(quote),
+          priceChecked: Boolean(quote),
           images: HOTEL.images
         }
       }
