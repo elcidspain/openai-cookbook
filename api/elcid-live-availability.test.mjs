@@ -7,6 +7,55 @@ const source = readFileSync(new URL("./elcid-live-availability.js", import.meta.
 const { quoteElCidAvailability } = await import(
   "data:text/javascript;base64," + Buffer.from(source).toString("base64")
 );
+const quoteModule = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
+const a2aSource = readFileSync(new URL("./elcid-a2a.js", import.meta.url), "utf8")
+  .replace("./elcid-live-availability.js", quoteModule);
+const { default: a2a } = await import("data:text/javascript;base64," + Buffer.from(a2aSource).toString("base64"));
+
+async function callAgent(method, params) {
+  const res = {
+    setHeader() {},
+    status(code) { this.code = code; return this; },
+    json(body) { this.body = body; return this; },
+  };
+  await a2a({ method: "POST", body: { jsonrpc: "2.0", id: 1, method, params } }, res);
+  return res;
+}
+
+test("EL CID agents hand off to a tagged checkout for the requested room and party", async (t) => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  let fetches = 0;
+  globalThis.fetch = async () => {
+    fetches++;
+    return new Response(JSON.stringify({
+      "674484": { roomsavail: 1, price: 264, currency: "EUR" },
+      "674485": { roomsavail: 1, price: 0, currency: "EUR" },
+    }));
+  };
+  const generic = await callAgent("skills/find-elcid-booking", {});
+  assert.equal(generic.code, 200);
+  assert.equal(new URL(generic.body.result.metadata.directBooking).searchParams.get("referer"), "ELCID_AI_AGENT");
+  assert.equal(fetches, 0);
+  const data = { checkIn: "2026-12-10", checkOut: "2026-12-13", adults: 2, children: 1 };
+  const message = { parts: [{ kind: "data", data }] };
+  const priced = await callAgent("message/send", { message });
+  const { parts, metadata } = priced.body.result;
+  assert.equal(metadata.priceChecked, true);
+  assert.equal(parts[0].data.paymentCollected, false);
+  assert.equal(parts[0].data.inventory.length, 1);
+  assert.equal(metadata.directBooking, parts[0].data.inventory[0].checkoutUrl);
+  assert.ok(parts[1].text.includes(metadata.directBooking));
+  const booking = new URL(metadata.directBooking);
+  for (const [k, v] of Object.entries({
+    propid: "324903", roomid: "674484", numadult: "2", numchild: "1",
+    checkin: data.checkIn, checkout: data.checkOut, referer: "ELCID_AI_AGENT",
+  })) assert.equal(booking.searchParams.get(k), v);
+  const invalid = await callAgent("skills/find-elcid-booking", { ...data, checkIn: "2026-02-30" });
+  assert.equal(invalid.body.error.code, -32602);
+  await callAgent("message/send", { message: { parts: [...message.parts, { kind: "text", text: "AUMARA" }] } });
+  assert.equal(fetches, 1);
+});
 
 test("quoted party is preserved in both room checkout and all-rooms checkout", async (t) => {
   const originalFetch = globalThis.fetch;

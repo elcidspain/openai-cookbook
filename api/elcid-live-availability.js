@@ -1,4 +1,5 @@
 const PROPERTY_ID = "324903";
+export const ELCID_AGENT_BOOKING_URL = "https://beds24.com/booking2.php?propid=324903&referer=ELCID_AI_AGENT";
 const API_URL = "https://api.beds24.com/json/getAvailabilities";
 const ROOMS = [
   ["674484", "Triple Room"],
@@ -26,8 +27,7 @@ function guestCount(value, field, fallback, min) {
 }
 
 function checkoutUrl(roomId, checkIn, checkOut, adults, children) {
-  const u = new URL("https://beds24.com/booking2.php");
-  u.searchParams.set("propid", PROPERTY_ID);
+  const u = new URL(ELCID_AGENT_BOOKING_URL);
   u.searchParams.set("checkin", checkIn);
   u.searchParams.set("checkout", checkOut);
   u.searchParams.set("numadult", String(adults));
@@ -38,7 +38,6 @@ function checkoutUrl(roomId, checkIn, checkOut, adults, children) {
     // multiroom selector resetting the quoted party. Confirmation stays manual.
     u.searchParams.set(`br1-${roomId}`, "Book");
   }
-  u.searchParams.set("referer", "ELCID_AI_AGENT");
   return u.toString();
 }
 
