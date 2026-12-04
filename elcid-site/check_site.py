@@ -89,11 +89,11 @@ for href in p.links:
 
 if not any("booking.com/hotel/es/el-cid-country-club" in x for x in p.links):
     fail("missing EL CID Booking CTA")
-# The EL CID Beds24 direct route is verified for property 324903.
-# Reject unapproved property IDs and duplicate/third-party checkout links.
-verified_beds24_cta = "https://beds24.com/booking2.php?propid=324903"
-if [href for href in p.links if "beds24" in href.lower()] != [verified_beds24_cta]:
-    fail("EL CID Beds24 direct CTA must use verified property 324903")
+# Guest checkout stays on elcidspain.com. Beds24 booking2.php is not a guest link.
+if any("beds24.com/booking2.php" in href for href in p.links):
+    fail("guest pages must not link to Beds24 checkout")
+if "#elcid-book" not in p.links or "booking-checkout.js" not in html:
+    fail("missing on-site Stripe checkout")
 if "https://wa.me/34622914323?text=" not in html:
     fail("WhatsApp CTA missing")
 if "34622914323" not in html or "tel:" in html:

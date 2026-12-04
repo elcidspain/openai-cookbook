@@ -90,7 +90,7 @@
  "nudgeText": "Looking for dates?",
  "nudgeAction": "Open options",
  "drawerTitle": "Choose how to continue.",
- "drawerText": "Check live dates and rates to book directly with EL CID via Beds24, or continue on Booking.com. For questions, message us on WhatsApp.",
+ "drawerText": "Check live dates and rates and book directly on EL CID. 100% payment now via Stripe; full refund up to 72 hours before check-in (15:00 Europe/Madrid). Booking.com remains an alternative.",
  "drawerDirect": "Book directly with EL CID",
  "drawerBooking": "See prices and availability",
  "drawerWhatsapp": "Ask before booking",

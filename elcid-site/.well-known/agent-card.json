@@ -83,7 +83,7 @@
     {
       "id": "find-elcid-booking",
       "name": "Find booking and contact routes",
-      "description": "Return EL CID direct booking and checkout first. To check a stay, send checkIn and checkOut in YYYY-MM-DD with adults and children in message/send structured data. The agent returns current Beds24 offers and room checkout links when available. Booking.com and WhatsApp remain alternatives. Guests complete the reservation and payment in Beds24.",
+      "description": "Return EL CID direct booking and checkout first. To check a stay, send checkIn and checkOut in YYYY-MM-DD with adults and children in message/send structured data. The agent returns current offers and on-site checkout links at https://www.elcidspain.com/. Booking.com and WhatsApp remain alternatives. Payment is 100% upfront via Stripe; free refund up to 72h before check-in (15:00 Europe/Madrid); non-refundable after.",
       "tags": [
         "booking",
         "availability",

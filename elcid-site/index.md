@@ -28,7 +28,7 @@ EL CID can be contacted about considered private gatherings combining accommodat
 ## Booking and contact
 
 - Website: https://www.elcidspain.com/
-- Direct booking: https://beds24.com/booking2.php?propid=324903 — Beds24 booking engine for EL CID, with date-specific prices and guest checkout.
+- Direct booking: https://www.elcidspain.com/#elcid-book — on-site check-in form and Stripe Checkout for EL CID property 324903. 100% upfront via Stripe; free refund up to 72h before check-in (15:00 Europe/Madrid); non-refundable after.
 - Live EL CID published date-specific quote API (read only): https://www.elcidspain.com/api/availability?checkIn=2026-10-24&checkOut=2026-10-25&adults=2
 - Booking.com alternative: https://www.booking.com/hotel/es/el-cid-country-club.html
 - WhatsApp: +34 622 914 323 (https://wa.me/34622914323)

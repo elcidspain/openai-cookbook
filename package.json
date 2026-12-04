@@ -1,0 +1,7 @@
+{
+  "name": "elcidspain",
+  "private": true,
+  "dependencies": {
+    "stripe": "^23.2.0"
+  }
+}

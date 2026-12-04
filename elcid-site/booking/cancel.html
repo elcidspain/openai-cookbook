@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Payment cancelled · EL CID Country Club</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap" style="padding:12vh 0 8vh;max-width:720px">
+    <p class="eyebrow">EL CID</p>
+    <h1 style="font:400 clamp(2.4rem,6vw,4rem)/.95 Georgia,serif">Payment not completed</h1>
+    <p>No charge was made and no room was reserved.</p>
+    <p><a class="text-link" id="back" href="/#elcid-book">Return to the dates</a></p>
+  </main>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const back = new URLSearchParams();
+    for (const key of ["checkin", "checkout", "room", "adults"]) {
+      const value = query.get(key);
+      if (value) back.set(key, value);
+    }
+    const suffix = back.toString();
+    document.getElementById("back").href = "/" + (suffix ? "?" + suffix : "") + "#elcid-book";
+  </script>
+</body>
+</html>

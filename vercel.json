@@ -185,7 +185,7 @@
       "dest": "/elcid-site/cookies.html"
     },
     {
-      "src": "^/(styles\\.css|site\\.js|official-logo\\.svg|legal\\.html|privacy\\.html|cookies\\.html|robots\\.txt|sitemap\\.xml|llms\\.txt|auth\\.md|88ac8299a121242d68bce3a6dc125683\\.txt)$",
+      "src": "^/(styles\\.css|site\\.js|booking-checkout\\.js|official-logo\\.svg|legal\\.html|privacy\\.html|cookies\\.html|robots\\.txt|sitemap\\.xml|llms\\.txt|auth\\.md|88ac8299a121242d68bce3a6dc125683\\.txt)$",
       "dest": "/elcid-site/$1"
     },
     {
@@ -198,6 +198,34 @@
       "headers": {
         "Location": "https://www.aumara.me/"
       }
+    },
+    {
+      "src": "^/api/booking/quote$",
+      "dest": "/api/booking/quote"
+    },
+    {
+      "src": "^/api/booking/checkout$",
+      "dest": "/api/booking/checkout"
+    },
+    {
+      "src": "^/api/booking/session$",
+      "dest": "/api/booking/session"
+    },
+    {
+      "src": "^/api/booking/cancel$",
+      "dest": "/api/booking/cancel"
+    },
+    {
+      "src": "^/api/webhooks/stripe$",
+      "dest": "/api/webhooks/stripe"
+    },
+    {
+      "src": "^/booking/success$",
+      "dest": "/elcid-site/booking/success.html"
+    },
+    {
+      "src": "^/booking/cancel$",
+      "dest": "/elcid-site/booking/cancel.html"
     },
     {
       "src": "^/.*$",

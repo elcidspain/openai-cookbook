@@ -90,7 +90,7 @@
  "nudgeText": "¿Buscas fechas?",
  "nudgeAction": "Abrir opciones",
  "drawerTitle": "Elige cómo continuar.",
- "drawerText": "Consulta fechas y tarifas para reservar directamente con EL CID mediante Beds24, o continúa en Booking.com. Para consultas, escríbenos por WhatsApp.",
+ "drawerText": "Consulta fechas y tarifas y reserva directamente en EL CID. Pago del 100% ahora con Stripe; reembolso íntegro hasta 72 h antes del check-in (15:00, hora de Madrid). También puedes continuar en Booking.com.",
  "drawerDirect": "Reservar directamente con EL CID",
  "drawerBooking": "Ver precios y disponibilidad",
  "drawerWhatsapp": "Preguntar antes de reservar",

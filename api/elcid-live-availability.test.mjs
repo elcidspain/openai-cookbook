@@ -35,7 +35,8 @@ test("EL CID agents hand off to a tagged checkout for the requested room and par
   };
   const generic = await callAgent("skills/find-elcid-booking", {});
   assert.equal(generic.code, 200);
-  assert.equal(new URL(generic.body.result.metadata.directBooking).searchParams.get("referer"), "ELCID_AI_AGENT");
+  assert.equal(generic.body.result.metadata.directBooking, "https://www.elcidspain.com/?ref=a2a");
+  assert.match(generic.body.result.parts[0].text, /100% upfront via Stripe/);
   assert.equal(fetches, 0);
   const data = { checkIn: "2026-12-10", checkOut: "2026-12-13", adults: 2, children: 1 };
   const message = { parts: [{ kind: "data", data }] };
@@ -47,10 +48,12 @@ test("EL CID agents hand off to a tagged checkout for the requested room and par
   assert.equal(metadata.directBooking, parts[0].data.inventory[0].checkoutUrl);
   assert.ok(parts[1].text.includes(metadata.directBooking));
   const booking = new URL(metadata.directBooking);
+  assert.equal(booking.origin, "https://www.elcidspain.com");
   for (const [k, v] of Object.entries({
-    propid: "324903", roomid: "674484", numadult: "2", numchild: "1",
-    checkin: data.checkIn, checkout: data.checkOut, referer: "ELCID_AI_AGENT",
+    checkin: data.checkIn, checkout: data.checkOut, adults: "2", children: "1",
+    room: "674484", ref: "a2a",
   })) assert.equal(booking.searchParams.get(k), v);
+  assert.equal(booking.searchParams.get("propid"), null);
   const invalid = await callAgent("skills/find-elcid-booking", { ...data, checkIn: "2026-02-30" });
   assert.equal(invalid.body.error.code, -32602);
   await callAgent("message/send", { message: { parts: [...message.parts, { kind: "text", text: "AUMARA" }] } });

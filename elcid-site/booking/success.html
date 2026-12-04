@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Booking confirmed · EL CID Country Club</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap" style="padding:12vh 0 8vh;max-width:720px">
+    <p class="eyebrow">EL CID</p>
+    <h1 style="font:400 clamp(2.4rem,6vw,4rem)/.95 Georgia,serif">Booking</h1>
+    <p id="status" role="status">Loading the payment summary…</p>
+    <dl id="summary"></dl>
+    <p><a class="text-link" href="/">Back to EL CID</a></p>
+  </main>
+  <script type="module">
+    const status = document.getElementById("status");
+    const summary = document.getElementById("summary");
+    const sessionId = new URLSearchParams(location.search).get("session_id") || "";
+    if (!/^cs_(?:test|live)_[A-Za-z0-9]+$/.test(sessionId)) {
+      status.textContent = "This page needs a checkout session from EL CID.";
+    } else {
+      try {
+        const response = await fetch("/api/booking/session?session_id=" + encodeURIComponent(sessionId), { cache: "no-store" });
+        if (!response.ok) throw new Error("session");
+        const body = await response.json();
+        const paid = body.paymentStatus === "paid";
+        status.textContent = paid ? "Payment received. Your stay is confirmed." : "Payment is not complete yet. The room is not reserved.";
+        const rows = [
+          ["Room", body.roomName],
+          ["Check-in", body.checkIn],
+          ["Check-out", body.checkOut],
+          ["Guests", [body.adults, body.children].filter((value) => value != null).join(" + ")],
+          ["Total", body.totalEur ? body.totalEur + " EUR" : null],
+          ["Free cancellation until", body.nonRefundableAtBooking ? "Non-refundable (check-in is within 72 hours)." : (body.freeCancelUntilHumanMadrid || body.freeCancelUntilUtc)],
+        ];
+        if (paid && body.paymentIntent) rows.unshift(["Booking reference", body.paymentIntent]);
+        for (const [label, value] of rows) {
+          if (!value) continue;
+          const row = document.createElement("div");
+          const name = document.createElement("dt");
+          name.textContent = label;
+          const data = document.createElement("dd");
+          data.textContent = value;
+          row.append(name, data);
+          summary.appendChild(row);
+        }
+      } catch {
+        status.textContent = "The booking summary is unavailable right now.";
+      }
+    }
+  </script>
+</body>
+</html>
