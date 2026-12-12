@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Public API, OpenAPI 3.1 specification, MCP endpoint, and A2A discovery documentation for EL CID Country Club in Benidoleig, Spain.">
+  <link rel="canonical" href="https://www.elcidspain.com/docs">
+  <title>EL CID Country Club — API &amp; MCP Documentation</title>
+  <style>body{max-width:780px;margin:60px auto;padding:0 22px;background:#f5efe3;color:#211a18;font:17px/1.65 system-ui}h1,h2{font-family:Georgia,serif;font-weight:400}a{color:#451c1f}code{background:rgba(69,28,31,.08);padding:2px 6px;border-radius:4px;font-size:.92em}</style>
+</head>
+<body>
+  <a href="/">← EL CID Country Club</a>
+  <h1>EL CID Country Club API &amp; MCP Documentation</h1>
+  <p>EL CID Country Club (Benidoleig, Alicante, Spain) publishes read-only guest accommodation availability, structured error responses, and open machine-discovery endpoints with zero authentication required for public read queries.</p>
+
+  <h2>Public endpoints</h2>
+  <ul>
+    <li><strong>OpenAPI 3.1 Specification:</strong> <a href="https://www.elcidspain.com/openapi.json">/openapi.json</a></li>
+    <li><strong>Live Availability REST API:</strong> <code>GET /api/availability?checkIn=YYYY-MM-DD&amp;checkOut=YYYY-MM-DD&amp;adults=2&amp;children=0</code></li>
+    <li><strong>MCP Streamable HTTP Endpoint:</strong> <code>POST /mcp</code> (<a href="https://www.elcidspain.com/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a>)</li>
+    <li><strong>A2A Discovery Card:</strong> <a href="https://www.elcidspain.com/.well-known/agent-card.json">/.well-known/agent-card.json</a> and <code>GET /a2a</code></li>
+    <li><strong>RFC 9727 API Catalog &amp; Agent Guide:</strong> <a href="https://www.elcidspain.com/.well-known/api-catalog">/.well-known/api-catalog</a> · <a href="https://www.elcidspain.com/llms.txt">/llms.txt</a></li>
+  </ul>
+
+  <h2>Error model, rate limits, and versioning</h2>
+  <p>API error responses return structured JSON (<code>&#123; "ok": false, "error": "..." &#125;</code>) with HTTP <code>400</code> or <code>502</code> status codes. Read endpoints emit <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code>, and <code>RateLimit-Reset</code> headers. Current API version is <code>1.2.0</code>; breaking changes use explicit deprecation notices.</p>
+
+  <h2>Source and operator</h2>
+  <p>Operated by EL CID VENTURES BENIDOLEIG S.L. (CIF B53816989). Source repositories: <a href="https://github.com/elcidspain" target="_blank" rel="noopener">github.com/elcidspain</a>.</p>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EL CID Country Club Public Guest API",
+    "version": "1.2.0",
+    "description": "Read-only public discovery, live Beds24 availability, and MCP/A2A integration endpoints for EL CID Country Club in Benidoleig, Alicante, Spain. Separate from AUMARA and not affiliated with any property in Mexico."
+  },
+  "x-api-versioning": {
+    "scheme": "semver-and-explicit-headers",
+    "currentVersion": "1.2.0",
+    "deprecationPolicy": "Deprecated operations emit Deprecation and Sunset headers at least 90 days before removal.",
+    "docsUrl": "https://www.elcidspain.com/docs"
+  },
+  "servers": [
+    {
+      "url": "https://www.elcidspain.com"
+    }
+  ],
+  "paths": {
+    "/api/availability": {
+      "get": {
+        "operationId": "getElCidAvailability",
+        "summary": "Check live Beds24 room availability and direct booking links for EL CID Country Club",
+        "description": "Read-only availability and live published total query against Beds24 property 324903 (Triple Room, Twin Room with Terrace, Studio). Never creates or holds a reservation.",
+        "parameters": [
+          {
+            "name": "checkIn",
+            "in": "query",
+            "required": true,
+            "description": "Arrival date in YYYY-MM-DD format",
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "checkOut",
+            "in": "query",
+            "required": true,
+            "description": "Departure date in YYYY-MM-DD format (1 to 31 nights)",
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "required": false,
+            "description": "Number of adult guests (1-20)",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 20, "default": 2 }
+          },
+          {
+            "name": "children",
+            "in": "query",
+            "required": false,
+            "description": "Number of child guests (0-20)",
+            "schema": { "type": "integer", "minimum": 0, "maximum": 20, "default": 0 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live room availability and direct Beds24 checkout links",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": {
+            "description": "Invalid date or guest count parameter",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "502": {
+            "description": "Upstream Beds24 supplier unavailable",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "elcidMcpRpc",
+        "summary": "EL CID Country Club public MCP JSON-RPC endpoint",
+        "description": "Streamable HTTP Model Context Protocol server exposing elcid_booking_options, elcid_guest_facts, and elcid_live_availability.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["jsonrpc", "method"],
+                "properties": {
+                  "jsonrpc": { "type": "string", "const": "2.0" },
+                  "id": { "type": ["string", "integer"] },
+                  "method": { "type": "string" },
+                  "params": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": {
+            "description": "Malformed JSON-RPC request",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
+    "/a2a": {
+      "get": {
+        "operationId": "getElCidA2a",
+        "summary": "Read EL CID Country Club A2A agent card and service metadata",
+        "responses": {
+          "200": {
+            "description": "A2A discovery metadata",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/.well-known/api-catalog": {
+      "get": {
+        "operationId": "getElCidApiCatalog",
+        "summary": "Read RFC 9727 API catalog linkset for EL CID Country Club",
+        "responses": {
+          "200": {
+            "description": "RFC 9727 linkset+json catalog",
+            "content": { "application/linkset+json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["ok", "error"],
+        "properties": {
+          "ok": { "type": "boolean", "const": false },
+          "error": { "type": "string", "description": "Machine-readable error code or diagnostic message" },
+          "status": { "type": "integer", "description": "HTTP status code" }
+        }
+      }
+    }
+  }
+}
