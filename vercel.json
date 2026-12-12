@@ -156,6 +156,15 @@
     },
     {
       "src": "^/api/availability$",
+      "headers": {
+        "RateLimit-Limit": "120",
+        "RateLimit-Remaining": "119",
+        "RateLimit-Reset": "60"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/api/availability$",
       "dest": "/api/elcid-live-availability"
     },
     {
@@ -185,7 +194,15 @@
       "dest": "/elcid-site/cookies.html"
     },
     {
-      "src": "^/(styles\\.css|site\\.js|official-logo\\.svg|legal\\.html|privacy\\.html|cookies\\.html|robots\\.txt|sitemap\\.xml|llms\\.txt|auth\\.md|88ac8299a121242d68bce3a6dc125683\\.txt)$",
+      "src": "^/about$",
+      "dest": "/elcid-site/about.html"
+    },
+    {
+      "src": "^/docs$",
+      "dest": "/elcid-site/docs.html"
+    },
+    {
+      "src": "^/(styles\\.css|site\\.js|official-logo\\.svg|legal\\.html|privacy\\.html|cookies\\.html|about\\.html|docs\\.html|robots\\.txt|sitemap\\.xml|llms\\.txt|openapi\\.json|auth\\.md|88ac8299a121242d68bce3a6dc125683\\.txt)$",
       "dest": "/elcid-site/$1"
     },
     {
@@ -198,6 +215,23 @@
       "headers": {
         "Location": "https://www.aumara.me/"
       }
+    },
+    {
+      "src": "^/.*$",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*text/markdown.*"
+        }
+      ],
+      "status": 404,
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Content-Signal": "ai-train=no, search=yes, ai-input=yes",
+        "Vary": "Accept"
+      },
+      "dest": "/elcid-site/404.md"
     },
     {
       "src": "^/.*$",

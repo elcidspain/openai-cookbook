@@ -1,6 +1,15 @@
 const catalog = {
   linkset: [
     {
+      anchor: "https://www.elcidspain.com/api/availability",
+      "service-desc": [
+        { href: "https://www.elcidspain.com/openapi.json", type: "application/json" }
+      ],
+      "service-doc": [
+        { href: "https://www.elcidspain.com/docs", type: "text/html" }
+      ]
+    },
+    {
       anchor: "https://www.elcidspain.com/mcp",
       "service-desc": [
         { href: "https://www.elcidspain.com/.well-known/mcp/server-card.json", type: "application/json" }
