@@ -188,7 +188,7 @@ export default async function handler(req, res) {
         availabilityChecked: false,
         priceChecked: false,
         restaurantTimesChecked: false,
-        nextStep: "Use the directBooking Beds24 route first for dates, live prices and guest checkout. The booking field is the Booking.com alternative. Guests must complete checkout; this tool never creates or charges a reservation. Use WhatsApp/email for dining times, menus or private-table confirmation.",
+        nextStep: "Use the public booking route (directBooking Beds24) first for dates, live prices and guest checkout. The booking field is the Booking.com alternative. Guests must complete checkout; this tool never creates or charges a reservation. Use WhatsApp/email for dining times, menus or private-table confirmation.",
         identity
       };
       return result(res, id, {
