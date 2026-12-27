@@ -1,5 +1,5 @@
 import webpush from "npm:web-push@3.6.7";
-import {bookingEvent,pushEndpoint,pushPayload,ROOMS,type BookingEvent} from "./booking.ts";
+import {bookingCancellation,bookingEvent,deviceLease,pushEndpoint,pushPayload,ROOMS,type BookingEvent} from "./booking.ts";
 
 const URL_BASE=Deno.env.get("SUPABASE_URL")??"";
 const SERVICE=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??"";
@@ -7,7 +7,7 @@ const ORIGINS=new Set(["https://elcidspain.com","https://www.elcidspain.com"]);
 const CONFIG="aumara_staff_push_config", DEVICES="aumara_staff_push_devices", EVENTS="aumara_staff_booking_events", OUTBOX="aumara_staff_push_outbox";
 type Config={vapid_public:string;vapid_private:string;webhook_secret:string;active_from:string};
 type Device={device_id:string;endpoint:string;p256dh:string;auth:string;lease_until:string;last_test_at?:string};
-type Delivery=Device & {booking_id:number;attempts:number};
+type Delivery=Device & {booking_id:number;attempts:number;kind?:"booking"|"cancel"};
 class HttpError extends Error{constructor(public status:number,message:string){super(message)}}
 const query=(p:Record<string,string>)=>new URLSearchParams(p).toString();
 async function db<T>(table:string,params:Record<string,string>={},method="GET",body?:unknown,prefer=""):Promise<T>{
@@ -38,10 +38,11 @@ async function authenticate(b:Record<string,unknown>):Promise<{deviceId:string;l
   if(!r.ok)throw new HttpError(401,"Staff device not authorized");
   const j=await r.json();
   if(j.ok!==true||!Array.isArray(j.result))throw new HttpError(401,"Staff device not authorized");
-  const d=j.result.find((x:Record<string,unknown>)=>x.deviceId===deviceId);
-  const expiry=typeof d?.expiresAt==="string"?Date.parse(d.expiresAt):NaN;
-  if(!Number.isFinite(expiry)||expiry<=Date.now())throw new HttpError(401,"Staff device expired");
-  return {deviceId,lease:new Date(Math.min(expiry,Date.now()+7*86400000)).toISOString()};
+  // "expired" is said only for a session that really ended; a device missing from the list or an
+  // unreadable expiry says so, so the three are not mistaken for one another again.
+  const lease=deviceLease(j.result,deviceId);
+  if(!lease.ok)throw new HttpError(401,lease.error);
+  return {deviceId,lease:lease.lease};
 }
 function safeEqual(a:string,b:string):boolean{
   const x=new TextEncoder().encode(a),y=new TextEncoder().encode(b);
@@ -69,7 +70,7 @@ async function dispatch(c:Config,event:BookingEvent):Promise<boolean>{
   await Promise.all(claimed.map(async d=>{
     const f={booking_id:"eq."+d.booking_id,device_id:"eq."+d.device_id,lease_id:"eq."+lease};
     try{
-      await send(c,d,pushPayload(event),"booking-"+event.booking_id);
+      await send(c,d,pushPayload(event,d.kind==="cancel"?"cancel":"booking"),"booking-"+event.booking_id);
       await db(OUTBOX,f,"PATCH",{state:"sent",sent_at:new Date().toISOString(),lease_id:null,lease_until:null});
     }catch(e){
       const code=pushCode(e);
@@ -99,6 +100,16 @@ Deno.serve(async req=>{
       const c=await config(false);
       if(!c||!safeEqual(req.headers.get("x-aumara-webhook")||"",c.webhook_secret))throw new HttpError(401,"Unauthorized webhook");
       const b=await readJson(req);
+      let cancelled:number|null;
+      try{cancelled=bookingCancellation(b)}catch{throw new HttpError(400,"Invalid booking event")}
+      if(cancelled!==null){
+        // Only a booking Staff was told about can be cancelled here; the RPC answers false for any other.
+        const changed=await db<boolean>("rpc/aumara_staff_push_cancel",{},"POST",{p_booking:cancelled});
+        const stored=await db<BookingEvent[]>(EVENTS,{booking_id:"eq."+cancelled,limit:"1"});
+        if(!stored[0])return response(req,200,{ok:true,ignored:true});
+        const done=await dispatch(c,stored[0]);
+        return response(req,done?200:503,{ok:done,cancelled:changed});
+      }
       let event:BookingEvent|null;
       try{event=bookingEvent(b,Date.parse(c.active_from))}catch{throw new HttpError(400,"Invalid booking event")}
       if(!event)return response(req,200,{ok:true,ignored:true});
@@ -119,7 +130,9 @@ Deno.serve(async req=>{
       const sub=b.subscription as {endpoint?:unknown;keys?:{p256dh?:unknown;auth?:unknown}}|undefined;
       if(!sub?.keys)throw new HttpError(400,"Subscription required");
       let endpoint:string;try{endpoint=pushEndpoint(sub.endpoint)}catch{throw new HttpError(400,"Invalid push endpoint")}
-      await db(DEVICES,{on_conflict:"device_id"},"POST",{device_id:deviceId,endpoint,p256dh:key(sub.keys.p256dh,87),auth:key(sub.keys.auth,22),lease_until:lease},"resolution=merge-duplicates,return=minimal");
+      // One push endpoint belongs to one device row. A phone that signs in again under a new device id,
+      // or as another person, takes its endpoint with it instead of being refused as a duplicate.
+      await db("rpc/aumara_staff_push_subscribe",{},"POST",{p_device:deviceId,p_endpoint:endpoint,p_p256dh:key(sub.keys.p256dh,87),p_auth:key(sub.keys.auth,22),p_lease:lease});
     }else if(op==="unsubscribe"){
       await db(DEVICES,f,"DELETE");
     }else if(op==="test"){
@@ -133,7 +146,7 @@ Deno.serve(async req=>{
       return response(req,200,{ok:true,acceptedByProvider:true});
     }
     const subscribed=(await db<unknown[]>(DEVICES,{...f,lease_until:"gt."+new Date().toISOString(),select:"device_id",limit:"1"})).length>0;
-    const events=await db<BookingEvent[]>(EVENTS,{select:"booking_id,room_id,arrival,departure,guests,booked_at",order:"booked_at.desc",limit:"40"});
-    return response(req,200,{ok:true,publicKey:c.vapid_public,subscribed,events:events.map(e=>({id:e.booking_id,room:ROOMS[e.room_id],arrival:e.arrival,departure:e.departure,guests:e.guests,bookedAt:e.booked_at}))});
+    const events=await db<BookingEvent[]>(EVENTS,{select:"booking_id,room_id,arrival,departure,guests,booked_at,status,cancelled_at",order:"booked_at.desc",limit:"40"});
+    return response(req,200,{ok:true,publicKey:c.vapid_public,subscribed,events:events.map(e=>({id:e.booking_id,room:ROOMS[e.room_id],arrival:e.arrival,departure:e.departure,guests:e.guests,bookedAt:e.booked_at,cancelled:e.status==="cancelled",cancelledAt:e.cancelled_at??null}))});
   }catch(e){return response(req,e instanceof HttpError?e.status:503,{ok:false,error:e instanceof HttpError?e.message:"Temporary service failure"})}
 });

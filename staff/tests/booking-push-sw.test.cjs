@@ -25,3 +25,15 @@ test("test push never represents a booking; malformed events ignored",async()=>{
   await w.push({kind:"booking",id:0,body:"bad"});await w.push({kind:"other",body:"bad"});
   assert.equal(w.notices.length,1);
 });
+
+test("a cancellation replaces the booking notice under the same tag and is not shown as a new booking",async()=>{
+  const w=worker();
+  await w.push({kind:"booking",id:777,body:"Chalet · 2027-01-02 — 2027-01-05 · 2 гост."});
+  await w.push({kind:"cancel",id:777,body:"Chalet · 2027-01-02 — 2027-01-05 · отменена",title:"ignored"});
+  assert.equal(w.notices.length,2);
+  assert.equal(w.notices[1].title,"AUMARA · Бронь отменена");
+  assert.equal(w.notices[1].opts.tag,w.notices[0].opts.tag);
+  assert.equal(w.notices[1].opts.data.cancelled,true);assert.equal(w.notices[0].opts.data.cancelled,false);
+  await w.push({kind:"cancel",id:0,body:"bad"});assert.equal(w.notices.length,2);
+  await w.click("aumara-booking-777");assert.ok(w.messages.includes("AUMARA_BOOKING_OPEN"));
+});
