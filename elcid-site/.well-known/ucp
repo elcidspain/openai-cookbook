@@ -1,0 +1,42 @@
+{
+  "protocol_version": "2026-04-08",
+  "merchant": "EL CID VENTURES BENIDOLEIG, S.L.",
+  "brand": "El Cid Country Club",
+  "services": [],
+  "capabilities": [],
+  "endpoints": {
+    "human_checkout": "https://beds24.com/booking2.php?propid=324903",
+    "availability": "https://www.elcidspain.com/api/availability",
+    "paid_group_quote": "https://www.elcidspain.com/api/v1/group-quote",
+    "paid_audit": "https://www.elcidspain.com/api/v1/live",
+    "openapi": "https://www.elcidspain.com/openapi.json",
+    "agent_card": "https://www.elcidspain.com/.well-known/agent-card.json",
+    "mcp": "https://www.elcidspain.com/mcp",
+    "x402": "https://www.elcidspain.com/.well-known/x402.json",
+    "continue_url": "https://beds24.com/booking2.php?propid=324903"
+  },
+  "ucp": {
+    "version": "2026-04-08",
+    "services": {},
+    "capabilities": {},
+    "payment_handlers": {}
+  },
+  "checkout_mode": "human-mediated-only",
+  "continue_url": "https://beds24.com/booking2.php?propid=324903",
+  "payment_policy": {
+    "agent_auto_charge": false,
+    "agent_hold": false,
+    "agent_order": false,
+    "purchase_completes_in": "Guest-confirmed Beds24 hosted checkout for El Cid Country Club (propid=324903)",
+    "note": "Agents discover live El Cid Country Club availability, group lodging, retreats, dining and events. Stay reservations complete on Beds24; optional agent API quotes and audits settle via MPP / x402 on Base Mainnet (eip155:8453)."
+  },
+  "related_properties": [
+    {
+      "name": "AUMARA",
+      "url": "https://www.aumara.me",
+      "agent_card": "https://www.aumara.me/.well-known/agent-card.json",
+      "operator": "EL CID VENTURES BENIDOLEIG, S.L.",
+      "positioning": "Sister workation and retreat property in Benidoleig featuring private geodesic spheres and wooden houses. Separate accommodation product and inventory."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "protocol_name": "acp",
+  "protocol_version": "2026-01-30",
+  "protocol": {
+    "name": "acp",
+    "version": "2026-01-30",
+    "supported_versions": [
+      "2025-09-29",
+      "2026-01-30"
+    ]
+  },
+  "merchant": "EL CID VENTURES BENIDOLEIG, S.L.",
+  "brand": "El Cid Country Club",
+  "property_id": "324903",
+  "api_base_url": "https://www.elcidspain.com",
+  "supported_transports": [
+    "rest",
+    "mcp",
+    "a2a"
+  ],
+  "transports": [
+    "rest",
+    "mcp",
+    "a2a"
+  ],
+  "capabilities": {
+    "services": [
+      "availability",
+      "group-quote",
+      "checkout-handoff"
+    ],
+    "checkout": {
+      "mode": "human-mediated-only",
+      "discovery_only": true,
+      "agent_completes_payment": false,
+      "agent_creates_checkout_session": false,
+      "human_checkout_url": "https://beds24.com/booking2.php?propid=324903",
+      "note": "Discover live El Cid Country Club availability, group lodging, retreats, dining and events, then hand off the guest to hosted Beds24 checkout (propid=324903) or direct contact for private gatherings."
+    },
+    "supported_currencies": [
+      "eur",
+      "usdc"
+    ],
+    "supported_locales": [
+      "es",
+      "en",
+      "de",
+      "fr",
+      "nl",
+      "ru",
+      "it"
+    ]
+  },
+  "checkout_mode": "human-mediated-only",
+  "continue_url": "https://beds24.com/booking2.php?propid=324903",
+  "endpoints": {
+    "human_checkout": "https://beds24.com/booking2.php?propid=324903",
+    "availability": "https://www.elcidspain.com/api/availability",
+    "paid_group_quote": "https://www.elcidspain.com/api/v1/group-quote",
+    "paid_audit": "https://www.elcidspain.com/api/v1/live",
+    "openapi": "https://www.elcidspain.com/openapi.json",
+    "agent_card": "https://www.elcidspain.com/.well-known/agent-card.json",
+    "mcp": "https://www.elcidspain.com/mcp",
+    "x402": "https://www.elcidspain.com/.well-known/x402.json",
+    "continue_url": "https://beds24.com/booking2.php?propid=324903"
+  },
+  "payment_policy": {
+    "agent_auto_charge": false,
+    "agent_hold": false,
+    "agent_order": false,
+    "purchase_completes_in": "Guest-confirmed Beds24 hosted checkout for El Cid Country Club (propid=324903)",
+    "agent_api_settlement": {
+      "protocols": [
+        "mpp",
+        "x402"
+      ],
+      "network": "eip155:8453",
+      "asset": "USDC",
+      "receiver": "0xbF7FBaF74676b67f1aDAA1405997913d011eCfa7"
+    }
+  },
+  "related_properties": [
+    {
+      "name": "AUMARA",
+      "url": "https://www.aumara.me",
+      "acp": "https://www.aumara.me/.well-known/acp.json",
+      "agent_card": "https://www.aumara.me/.well-known/agent-card.json",
+      "operator": "EL CID VENTURES BENIDOLEIG, S.L.",
+      "positioning": "Sister workation and retreat property in Benidoleig featuring private geodesic spheres and wooden houses. Separate accommodation product and inventory."
+    }
+  ]
+}

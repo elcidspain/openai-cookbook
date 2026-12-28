@@ -1,0 +1,61 @@
+{
+  "protocol": "x402",
+  "x402Version": 2,
+  "merchant": "EL CID VENTURES BENIDOLEIG, S.L.",
+  "brand": "El Cid Country Club",
+  "payment_enabled": true,
+  "publication_enabled": true,
+  "settlement_verified": false,
+  "facilitator": "https://facilitator.payai.network",
+  "receiver": {
+    "address": "0xbF7FBaF74676b67f1aDAA1405997913d011eCfa7",
+    "network": "eip155:8453",
+    "chainId": 8453,
+    "asset": "USDC",
+    "assetAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  },
+  "resources": [
+    {
+      "url": "https://www.elcidspain.com/api/v1/live",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "USDC",
+      "assetAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xbF7FBaF74676b67f1aDAA1405997913d011eCfa7",
+      "price": "$0.01",
+      "description": "El Cid Country Club agent integration audit (0.01 USDC on Base Mainnet eip155:8453)"
+    },
+    {
+      "url": "https://www.elcidspain.com/api/v1/group-quote",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "USDC",
+      "assetAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xbF7FBaF74676b67f1aDAA1405997913d011eCfa7",
+      "price": "$0.25",
+      "description": "El Cid Country Club structured group lodging, retreat and event quote (0.25 USDC on Base Mainnet eip155:8453)"
+    }
+  ],
+  "freeResources": [
+    "https://www.elcidspain.com/api/availability",
+    "https://www.elcidspain.com/mcp",
+    "https://www.elcidspain.com/a2a",
+    "https://www.elcidspain.com/openapi.json",
+    "https://www.elcidspain.com/llms.txt"
+  ],
+  "humanCheckout": "https://beds24.com/booking2.php?propid=324903",
+  "relatedProperties": [
+    {
+      "name": "AUMARA",
+      "url": "https://www.aumara.me",
+      "x402": "https://www.aumara.me/.well-known/x402",
+      "openapi": "https://www.aumara.me/openapi.json",
+      "agentCard": "https://www.aumara.me/.well-known/agent-card.json",
+      "operator": "EL CID VENTURES BENIDOLEIG, S.L.",
+      "positioning": "Sister workation and retreat property in Benidoleig with private geodesic spheres and wooden houses. Separate accommodation product and inventory."
+    }
+  ],
+  "note": "Paid agent audit and structured group quote endpoints accept MPP Payment (evm/charge) and x402 v2 (exact) on Base Mainnet (eip155:8453). Stays are booked and paid by the guest on the hosted Beds24 checkout (propid=324903)."
+}
