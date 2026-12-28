@@ -16,15 +16,28 @@
       const title=document.createElement("strong");title.textContent=row.room+" · "+row.guests+" гост.";
       const dates=document.createElement("div");dates.className="small";dates.textContent=row.arrival+" — "+row.departure;
       const meta=document.createElement("div");meta.className="muted small";meta.textContent="Beds24 #"+row.id+" · "+new Date(row.bookedAt).toLocaleString("ru-RU",{timeZone:"Europe/Madrid"});
+      if(row.cancelled){
+        // A cancelled booking stays in the feed, struck through, so nobody prepares a house for it.
+        title.style.textDecoration=dates.style.textDecoration="line-through";card.style.opacity="0.7";
+        const badge=document.createElement("span");badge.className="badge warn";badge.style.marginLeft="6px";badge.textContent="Отменена";title.append(badge);
+        if(row.cancelledAt)meta.textContent+=" · отмена "+new Date(row.cancelledAt).toLocaleString("ru-RU",{timeZone:"Europe/Madrid"});
+      }
       card.append(title,dates,meta);list.append(card);
     }
   }
+  // What the person should do, not the server's wording.
+  const explain=e=>({
+    "Staff device expired":"Сессия устройства истекла. Выйдите и войдите по PIN один раз.",
+    "Staff device not registered":"Это устройство не найдено в списке Staff. Выйдите и войдите по PIN один раз.",
+    "Staff device expiry unreadable":"Сервер не смог прочитать срок сессии устройства. Сообщите администратору: на телефоне делать ничего не нужно.",
+    "Staff device not authorized":"Сессия Staff не подтверждена. Обновите страницу или войдите по PIN.",
+  })[e]||e;
   async function call(op,extra={},credentials=null){
     if(!credentials&&(!signedIn()||!navigator.onLine||!(await ensureToken())))throw Error("Войдите в Staff и подключите интернет.");
     const c=credentials||{token:state.token,deviceId:get(LS.device)};
     if(!c.token||!c.deviceId)throw Error("Требуется активное устройство Staff.");
     const r=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({op,...extra,...c}),signal:AbortSignal.timeout(22000),keepalive:op==="unsubscribe"});
-    const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw Error(j.error||"HTTP "+r.status);return j;
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw Error(explain(j.error)||"HTTP "+r.status);return j;
   }
   function updateButtons(){
     const available=supported()&&!!reg&&!!snapshot?.publicKey&&signedIn()&&navigator.onLine;

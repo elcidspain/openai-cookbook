@@ -63,8 +63,8 @@ jobs:
           grep -Fq '/staff/planner23.js?v=232' staff/index.html
           grep -Fq '/staff/planner23-unguard.js?v=232' staff/index.html
           grep -Fq '/staff/sw.js?v=233' staff/index.html
-          grep -Fq '/staff/booking-push.js?v=233' staff/index.html
-          grep -Fq "aumara-staff-pwa-v2.3.1-booking-push3" staff/sw.js
+          grep -Fq '/staff/booking-push.js?v=234' staff/index.html
+          grep -Fq "aumara-staff-pwa-v2.3.1-booking-push4" staff/sw.js
           grep -Fq '/staff/bootfix231.js?v=231' staff/sw.js
           grep -Fq '/staff/planner23-guard.js?v=232' staff/sw.js
           grep -Fq '/staff/planner23.js?v=232' staff/sw.js
@@ -183,7 +183,7 @@ jobs:
           grep -Fq 'pointerdown' /tmp/planner23.js
           grep -Fq "rpc('createShiftsBatch'" /tmp/planner23.js
           grep -Fq "rpc('submitRequest'" /tmp/planner23.js
-          grep -Fq "aumara-staff-pwa-v2.3.1-booking-push3" /tmp/sw.js
+          grep -Fq "aumara-staff-pwa-v2.3.1-booking-push4" /tmp/sw.js
           grep -Fq "cache:'no-store'" /tmp/sw.js
           grep -Fq "startsWith('aumara-staff-pwa-')" /tmp/fix.html
           grep -Fq "location.replace('/staff/?fresh=232&t='" /tmp/fix.html
