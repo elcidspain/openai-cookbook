@@ -1,4 +1,11 @@
 import { ELCID_AGENT_BOOKING_URL, quoteElCidAvailability } from "./elcid-live-availability.js";
+import {
+  ELCID_AUDIT_OFFER,
+  ELCID_CORPORATE_RECEIVER,
+  ELCID_GROUP_QUOTE_OFFER,
+  ELCID_ORIGIN,
+  SISTER_PROPERTY_AUMARA,
+} from "../elcid-server/x402-merchant.js";
 
 const PROTOCOL_VERSION = "2025-06-18";
 
@@ -71,6 +78,13 @@ const tools = [
     description: "Read live Beds24 dates, available room types and published stay totals for EL CID Country Club. Read-only: it does not hold or create a reservation, collect payment or override final checkout terms.",
     inputSchema: liveQuoteSchema,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true }
+  },
+  {
+    name: "elcid_agent_commerce",
+    title: "El Cid Country Club MPP / x402 commerce and sister property discovery",
+    description: "Return Base Mainnet (eip155:8453) MPP and x402 payment discovery endpoints for El Cid Country Club, direct Beds24 checkout metadata, and sister-property links to AUMARA (workation geodesic spheres and wooden houses under EL CID VENTURES BENIDOLEIG, S.L.). Read-only.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   }
 ];
 
@@ -161,8 +175,8 @@ export default async function handler(req, res) {
     return result(res, id, {
       protocolVersion: PROTOCOL_VERSION,
       capabilities: { tools: {} },
-      serverInfo: { name: "elcid-public-mcp", title: "EL CID Country Club Public MCP", version: "1.1.0" },
-      instructions: "Read-only public EL CID guidance and booking-intent routing. Never invent availability, price, restaurant hours or a reservation. Keep EL CID Benidoleig distinct from AUMARA and from El Cid brands in Mexico."
+      serverInfo: { name: "elcid-public-mcp", title: "El Cid Country Club Public MCP", version: "1.2.0" },
+      instructions: "Read-only public El Cid Country Club guidance, booking-intent routing, and Base Mainnet MPP/x402 discovery. Never invent availability, price, restaurant hours or a reservation. Keep El Cid Country Club Benidoleig distinct from sister property AUMARA (aumara.me) and from El Cid brands in Mexico."
     });
   }
   if (method === "notifications/initialized") return res.status(202).end();
@@ -211,6 +225,38 @@ export default async function handler(req, res) {
       } catch (err) {
         return error(res, id, -32602, err instanceof Error ? err.message : "Quote unavailable");
       }
+    }
+    if (params?.name === "elcid_agent_commerce") {
+      const value = {
+        brand: ELCID_CORPORATE_RECEIVER.brand,
+        merchant: ELCID_CORPORATE_RECEIVER.merchant,
+        openapi: `${ELCID_ORIGIN}/openapi.json`,
+        x402Discovery: `${ELCID_ORIGIN}/.well-known/x402.json`,
+        acpDiscovery: `${ELCID_ORIGIN}/.well-known/acp.json`,
+        ucpDiscovery: `${ELCID_ORIGIN}/.well-known/ucp`,
+        agentCard: `${ELCID_ORIGIN}/.well-known/agent-card.json`,
+        settlement: {
+          protocols: ["mpp", "x402"],
+          network: ELCID_CORPORATE_RECEIVER.network,
+          chainId: ELCID_CORPORATE_RECEIVER.chainId,
+          asset: ELCID_CORPORATE_RECEIVER.asset,
+          assetAddress: ELCID_CORPORATE_RECEIVER.assetAddress,
+          receiver: ELCID_CORPORATE_RECEIVER.walletAddress,
+          facilitator: ELCID_CORPORATE_RECEIVER.facilitator,
+        },
+        paidResources: [
+          { url: ELCID_ORIGIN + ELCID_AUDIT_OFFER.path, method: "GET", priceUsdc: ELCID_AUDIT_OFFER.priceUsdc, description: ELCID_AUDIT_OFFER.description },
+          { url: ELCID_ORIGIN + ELCID_GROUP_QUOTE_OFFER.path, methods: ["GET", "POST"], priceUsdc: ELCID_GROUP_QUOTE_OFFER.priceUsdc, description: ELCID_GROUP_QUOTE_OFFER.description },
+        ],
+        humanCheckout: "https://beds24.com/booking2.php?propid=324903",
+        sisterProperty: SISTER_PROPERTY_AUMARA,
+        identity,
+      };
+      return result(res, id, {
+        content: [{ type: "text", text: JSON.stringify(value) }],
+        structuredContent: value,
+        isError: false,
+      });
     }
     return error(res, id, -32602, `Unknown tool: ${String(params?.name ?? "")}`);
   }

@@ -1,13 +1,37 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "EL CID Country Club Public Guest API",
-    "version": "1.2.0",
-    "description": "Read-only public discovery, live Beds24 availability, and MCP/A2A integration endpoints for EL CID Country Club in Benidoleig, Alicante, Spain. Separate from AUMARA and not affiliated with any property in Mexico."
+    "title": "El Cid Country Club Public Guest & Agent Commerce API",
+    "version": "1.3.0",
+    "description": "Public discovery, live Beds24 availability, MCP/A2A integration, and Base Mainnet MPP / x402 paid agent resources for El Cid Country Club in Benidoleig, Alicante, Spain (EL CID VENTURES BENIDOLEIG, S.L.). Separate from AUMARA and not affiliated with any property in Mexico."
+  },
+  "x-service-info": {
+    "categories": [
+      "hospitality",
+      "lodging",
+      "retreats",
+      "events",
+      "travel"
+    ],
+    "docs": {
+      "homepage": "https://www.elcidspain.com",
+      "llms": "https://www.elcidspain.com/llms.txt",
+      "apiReference": "https://www.elcidspain.com/docs"
+    },
+    "operator": "EL CID VENTURES BENIDOLEIG, S.L.",
+    "relatedProperties": [
+      {
+        "name": "AUMARA",
+        "url": "https://www.aumara.me",
+        "openapi": "https://www.aumara.me/openapi.json",
+        "agentCard": "https://www.aumara.me/.well-known/agent-card.json",
+        "positioning": "Sister workation and retreat property in Benidoleig featuring private geodesic spheres and wooden houses under EL CID VENTURES BENIDOLEIG, S.L. Separate accommodation product and inventory."
+      }
+    ]
   },
   "x-api-versioning": {
     "scheme": "semver-and-explicit-headers",
-    "currentVersion": "1.2.0",
+    "currentVersion": "1.3.0",
     "deprecationPolicy": "Deprecated operations emit Deprecation and Sunset headers at least 90 days before removal.",
     "docsUrl": "https://www.elcidspain.com/docs"
   },
@@ -20,7 +44,7 @@
     "/api/availability": {
       "get": {
         "operationId": "getElCidAvailability",
-        "summary": "Check live Beds24 room availability and direct booking links for EL CID Country Club",
+        "summary": "Check live Beds24 room availability and direct booking links for El Cid Country Club",
         "description": "Read-only availability and live published total query against Beds24 property 324903 (Triple Room, Twin Room with Terrace, Studio). Never creates or holds a reservation.",
         "parameters": [
           {
@@ -68,11 +92,168 @@
         }
       }
     },
+    "/api/v1/live": {
+      "get": {
+        "operationId": "getElCidPaidAgentAudit",
+        "summary": "Paid El Cid Country Club agent integration audit (0.01 USDC on Base Mainnet)",
+        "description": "MPP Payment and x402 v2 protected resource (0.01 USDC on Base Mainnet eip155:8453; exact/evm charge settling to 0xbF7FBaF74676b67f1aDAA1405997913d011eCfa7). Returns elcid.agent.integration-audit.v1 after Authorization: Payment or PAYMENT-SIGNATURE verification, or HTTP 402 with WWW-Authenticate: Payment and PAYMENT-REQUIRED headers. Public availability, MCP and A2A remain free.",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "evm",
+              "amount": "10000",
+              "currency": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "description": "El Cid Country Club agent integration audit (0.01 USDC on Base Mainnet eip155:8453)"
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Structured live agent integration audit report for El Cid Country Club",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "402": {
+            "description": "Payment required — includes WWW-Authenticate: Payment (MPP) and PAYMENT-REQUIRED (x402 v2) headers for Base Mainnet USDC",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "503": {
+            "description": "Base Mainnet settlement flag disabled",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/group-quote": {
+      "get": {
+        "operationId": "getElCidPaidGroupQuote",
+        "summary": "Paid El Cid Country Club structured group lodging, retreat and event quote (0.25 USDC on Base Mainnet)",
+        "description": "MPP Payment and x402 v2 protected resource (0.25 USDC on Base Mainnet eip155:8453; exact/evm charge settling to 0xbF7FBaF74676b67f1aDAA1405997913d011eCfa7). Returns elcid.group-quote.v1 with live Beds24 availability (propid=324903), group dining/event routing, human Beds24 checkout links, and sister-property reference to AUMARA (workation geodesic spheres and wooden houses). Does not create or hold a reservation.",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "evm",
+              "amount": "250000",
+              "currency": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "description": "El Cid Country Club structured group lodging, retreat and event quote (0.25 USDC on Base Mainnet eip155:8453)"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "checkIn",
+            "in": "query",
+            "required": true,
+            "description": "Arrival date in YYYY-MM-DD format",
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "checkOut",
+            "in": "query",
+            "required": true,
+            "description": "Departure date in YYYY-MM-DD format (1 to 31 nights)",
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "required": false,
+            "description": "Number of adult guests (1-20)",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 20, "default": 2 }
+          },
+          {
+            "name": "children",
+            "in": "query",
+            "required": false,
+            "description": "Number of child guests (0-20)",
+            "schema": { "type": "integer", "minimum": 0, "maximum": 20, "default": 0 }
+          },
+          {
+            "name": "eventType",
+            "in": "query",
+            "required": false,
+            "description": "Optional gathering category",
+            "schema": { "type": "string", "enum": ["group-lodging", "retreat", "private-dining", "gathering"], "default": "group-lodging" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured group stay, retreat and event quote with live Beds24 availability",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": {
+            "description": "Invalid date or guest count parameter",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "402": {
+            "description": "Payment required — includes WWW-Authenticate: Payment (MPP) and PAYMENT-REQUIRED (x402 v2) headers for Base Mainnet USDC",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "502": {
+            "description": "Upstream Beds24 supplier unavailable",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postElCidPaidGroupQuote",
+        "summary": "Paid El Cid Country Club structured group lodging, retreat and event quote via JSON body (0.25 USDC on Base Mainnet)",
+        "description": "MPP Payment and x402 v2 protected resource (0.25 USDC on Base Mainnet eip155:8453; exact/evm charge settling to 0xbF7FBaF74676b67f1aDAA1405997913d011eCfa7). Accepts stay dates, party size and event type in JSON body and returns elcid.group-quote.v1. Does not create or hold a reservation.",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "evm",
+              "amount": "250000",
+              "currency": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "description": "El Cid Country Club structured group lodging, retreat and event quote (0.25 USDC on Base Mainnet eip155:8453)"
+            }
+          ]
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["checkIn", "checkOut"],
+                "properties": {
+                  "checkIn": { "type": "string", "format": "date" },
+                  "checkOut": { "type": "string", "format": "date" },
+                  "adults": { "type": "integer", "minimum": 1, "maximum": 20, "default": 2 },
+                  "children": { "type": "integer", "minimum": 0, "maximum": 20, "default": 0 },
+                  "eventType": { "type": "string", "enum": ["group-lodging", "retreat", "private-dining", "gathering"], "default": "group-lodging" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured group stay, retreat and event quote with live Beds24 availability",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": {
+            "description": "Invalid JSON body, date or guest count parameter",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "402": {
+            "description": "Payment required — includes WWW-Authenticate: Payment (MPP) and PAYMENT-REQUIRED (x402 v2) headers for Base Mainnet USDC",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "502": {
+            "description": "Upstream Beds24 supplier unavailable",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
     "/mcp": {
       "post": {
         "operationId": "elcidMcpRpc",
-        "summary": "EL CID Country Club public MCP JSON-RPC endpoint",
-        "description": "Streamable HTTP Model Context Protocol server exposing elcid_booking_options, elcid_guest_facts, and elcid_live_availability.",
+        "summary": "El Cid Country Club public MCP JSON-RPC endpoint",
+        "description": "Streamable HTTP Model Context Protocol server exposing elcid_guest_guide, elcid_booking_options, elcid_live_availability, and elcid_agent_commerce.",
         "requestBody": {
           "required": true,
           "content": {
@@ -105,7 +286,7 @@
     "/a2a": {
       "get": {
         "operationId": "getElCidA2a",
-        "summary": "Read EL CID Country Club A2A agent card and service metadata",
+        "summary": "Read El Cid Country Club A2A agent card and service metadata",
         "responses": {
           "200": {
             "description": "A2A discovery metadata",
@@ -117,7 +298,7 @@
     "/.well-known/api-catalog": {
       "get": {
         "operationId": "getElCidApiCatalog",
-        "summary": "Read RFC 9727 API catalog linkset for EL CID Country Club",
+        "summary": "Read RFC 9727 API catalog linkset for El Cid Country Club",
         "responses": {
           "200": {
             "description": "RFC 9727 linkset+json catalog",

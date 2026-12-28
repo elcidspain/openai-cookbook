@@ -100,7 +100,7 @@
         "Content-Type": "text/markdown; charset=utf-8",
         "Content-Signal": "ai-train=no, search=yes, ai-input=yes",
         "Vary": "Accept",
-        "Link": "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </.well-known/oauth-protected-resource>; rel=\"describedby\"; type=\"application/json\", </.well-known/oauth-authorization-server>; rel=\"describedby\"; type=\"application/json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/agent-card.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/json\""
+        "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/vnd.oai.openapi+json\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </.well-known/oauth-protected-resource>; rel=\"describedby\"; type=\"application/json\", </.well-known/oauth-authorization-server>; rel=\"describedby\"; type=\"application/json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/agent-card.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/json\""
       },
       "dest": "/elcid-site/index.md"
     },
@@ -109,7 +109,7 @@
       "headers": {
         "Content-Signal": "ai-train=no, search=yes, ai-input=yes",
         "Vary": "Accept",
-        "Link": "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </.well-known/oauth-protected-resource>; rel=\"describedby\"; type=\"application/json\", </.well-known/oauth-authorization-server>; rel=\"describedby\"; type=\"application/json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/agent-card.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/json\""
+        "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/vnd.oai.openapi+json\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </.well-known/oauth-protected-resource>; rel=\"describedby\"; type=\"application/json\", </.well-known/oauth-authorization-server>; rel=\"describedby\"; type=\"application/json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/agent-card.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/json\""
       },
       "continue": true
     },
@@ -170,6 +170,29 @@
     {
       "src": "^/api/agent/protected$",
       "dest": "/api/elcid-agent-protected"
+    },
+    {
+      "src": "^/api/v1/live$",
+      "dest": "/api/elcid-v1?route=live"
+    },
+    {
+      "src": "^/api/v1/group-quote$",
+      "dest": "/api/elcid-v1?route=group-quote"
+    },
+    {
+      "src": "^/\\.well-known/x402$",
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store"
+      },
+      "dest": "/elcid-site/.well-known/x402.json"
+    },
+    {
+      "src": "^/\\.well-known/ucp$",
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "dest": "/elcid-site/.well-known/ucp"
     },
     {
       "src": "^/\\.well-known/api-catalog$",

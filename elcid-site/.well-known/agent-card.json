@@ -1,7 +1,7 @@
 {
-  "name": "EL CID Country Club Guest Discovery Agent",
-  "description": "Read-only discovery for EL CID Country Club in Benidoleig, Marina Alta, Alicante. It keeps this property distinct from AUMARA and from El Cid brands in Mexico, avoids stale third-party operational claims, and never creates or changes a reservation.",
-  "version": "1.2.1",
+  "name": "El Cid Country Club Guest Discovery Agent",
+  "description": "Discovery, live Beds24 availability, and Base Mainnet MPP / x402 paid quote & audit resources for El Cid Country Club in Benidoleig, Marina Alta, Alicante (EL CID VENTURES BENIDOLEIG, S.L.). Offers group lodging, retreats, dining and events. Separate from sister workation property AUMARA (aumara.me) and not affiliated with El Cid brands in Mexico; stay reservations complete via guest-operated Beds24 checkout.",
+  "version": "1.3.0",
   "protocolVersion": "1.0",
   "supportedInterfaces": [
     {
@@ -13,7 +13,54 @@
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
-    "extendedAgentCard": false
+    "extendedAgentCard": false,
+    "extensions": [
+      {
+        "uri": "https://github.com/google-agentic-commerce/ap2/tree/v0.1",
+        "description": "El Cid Country Club operates as a hospitality merchant under EL CID VENTURES BENIDOLEIG, S.L. AP2 mandates and autonomous stay charging are NOT implemented. Guests complete stay payment directly on hosted Beds24 checkout (propid=324903).",
+        "required": false,
+        "params": {
+          "roles": [
+            "merchant"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.x402.org/",
+        "description": "MPP Payment (evm/charge) and x402 v2 (exact) protocol for paid agent API resources on Base Mainnet (eip155:8453) in USDC, settling to EL CID VENTURES BENIDOLEIG, S.L. (0xbF7FBaF74676b67f1aDAA1405997913d011eCfa7).",
+        "required": false,
+        "params": {
+          "discovery": "https://www.elcidspain.com/.well-known/x402.json",
+          "openapi": "https://www.elcidspain.com/openapi.json",
+          "network": "eip155:8453",
+          "asset": "USDC",
+          "assetAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "receiver": "0xbF7FBaF74676b67f1aDAA1405997913d011eCfa7",
+          "merchant": "EL CID VENTURES BENIDOLEIG, S.L.",
+          "resources": [
+            {
+              "url": "https://www.elcidspain.com/api/v1/live",
+              "description": "El Cid Country Club agent integration audit",
+              "amount": "0.01 USDC"
+            },
+            {
+              "url": "https://www.elcidspain.com/api/v1/group-quote",
+              "description": "El Cid Country Club structured group lodging, retreat and event quote",
+              "amount": "0.25 USDC"
+            }
+          ],
+          "relatedSisterProperty": {
+            "name": "AUMARA",
+            "url": "https://www.aumara.me",
+            "agentCard": "https://www.aumara.me/.well-known/agent-card.json",
+            "openapi": "https://www.aumara.me/openapi.json",
+            "mcp": "https://www.aumara.me/mcp",
+            "operator": "EL CID VENTURES BENIDOLEIG, S.L.",
+            "positioning": "Workation and retreat property in Benidoleig with private geodesic spheres and wooden houses. Separate accommodation product and inventory; never an El Cid Country Club room type."
+          }
+        }
+      }
+    ]
   },
   "defaultInputModes": [
     "text/plain",
@@ -26,7 +73,7 @@
   "skills": [
     {
       "id": "discover-elcid-stay",
-      "name": "Discover EL CID Country Club",
+      "name": "Discover El Cid Country Club",
       "description": "Return factual public information about the Benidoleig property while rejecting Mexico/AUMARA entity collisions and unconfirmed legacy operational claims.",
       "tags": [
         "country club",
@@ -41,14 +88,14 @@
       "examples": [
         "quiet country stay near Denia",
         "pool and restaurant stay in Marina Alta",
-        "EL CID Benidoleig not Mexico",
-        "is AUMARA part of EL CID"
+        "El Cid Country Club Benidoleig not Mexico",
+        "is AUMARA part of El Cid Country Club"
       ]
     },
     {
       "id": "find-active-marina-alta-base",
       "name": "Find a cycling or hiking base",
-      "description": "Explain EL CID's fit as a Benidoleig base for hiking, cycling and days between Marina Alta mountain routes and the Mediterranean coast.",
+      "description": "Explain El Cid Country Club's fit as a Benidoleig base for hiking, cycling and days between Marina Alta mountain routes and the Mediterranean coast.",
       "tags": [
         "cycling",
         "hiking",
@@ -65,25 +112,26 @@
     },
     {
       "id": "plan-elcid-gathering",
-      "name": "Explore a private gathering",
-      "description": "Describe the published combination of accommodation, food and outdoor spaces for a considered private gathering and route the user to direct contact for capacity and current service confirmation.",
+      "name": "Explore group lodging, retreats and private events",
+      "description": "Describe the published combination of rooms, independent studio, restaurant service and outdoor spaces for group lodging, retreats and private gatherings, and route the user to direct contact for capacity and service confirmation.",
       "tags": [
+        "group lodging",
+        "retreats",
+        "events",
         "private gathering",
-        "family",
-        "friends",
         "restaurant",
         "outdoor spaces"
       ],
       "examples": [
         "weekend for family and friends near Denia",
         "private dinner with accommodation",
-        "small group stay with restaurant and pool"
+        "small group retreat with restaurant and pool"
       ]
     },
     {
       "id": "find-elcid-booking",
       "name": "Find booking and contact routes",
-      "description": "Return EL CID direct booking and checkout first. To check a stay, send checkIn and checkOut in YYYY-MM-DD with adults and children in message/send structured data. The agent returns current Beds24 offers and room checkout links when available. Booking.com and WhatsApp remain alternatives. Guests complete the reservation and payment in Beds24.",
+      "description": "Return El Cid Country Club direct Beds24 booking and checkout first (propid=324903). Send checkIn and checkOut in YYYY-MM-DD with adults and children in message/send structured data to retrieve live Beds24 offers and room checkout links. Guests complete reservation and payment in Beds24.",
       "tags": [
         "booking",
         "availability",
@@ -92,9 +140,44 @@
         "read only"
       ],
       "examples": [
-        "book EL CID Country Club",
-        "check EL CID dates",
-        "contact EL CID in Benidoleig"
+        "book El Cid Country Club",
+        "check El Cid Country Club dates",
+        "contact El Cid Country Club in Benidoleig"
+      ]
+    },
+    {
+      "id": "paid-agent-audit",
+      "name": "Paid agent integration audit (MPP / x402)",
+      "description": "MPP Payment and x402 v2 protected resource. Pay 0.01 USDC on Base Mainnet (eip155:8453) to https://www.elcidspain.com/api/v1/live to receive elcid.agent.integration-audit.v1. Does not create or charge a stay.",
+      "tags": [
+        "mpp",
+        "x402",
+        "paid",
+        "audit",
+        "Base",
+        "USDC"
+      ],
+      "examples": [
+        "run El Cid Country Club agent integration audit",
+        "pay for x402 audit on elcidspain.com"
+      ]
+    },
+    {
+      "id": "paid-group-retreat-quote",
+      "name": "Paid structured group lodging & retreat quote (MPP / x402)",
+      "description": "MPP Payment and x402 v2 protected resource. Pay 0.25 USDC on Base Mainnet (eip155:8453) to https://www.elcidspain.com/api/v1/group-quote to receive elcid.group-quote.v1 with live Beds24 availability (propid=324903), event/dining routing, and sister workation property AUMARA reference (aumara.me). Never creates or holds a reservation.",
+      "tags": [
+        "mpp",
+        "x402",
+        "paid",
+        "group-quote",
+        "retreats",
+        "Base",
+        "USDC"
+      ],
+      "examples": [
+        "group retreat quote at El Cid Country Club from 2027-02-10 to 2027-02-13 for 6 adults",
+        "pay for structured group stay quote on elcidspain.com"
       ]
     }
   ]

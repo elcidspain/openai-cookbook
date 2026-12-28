@@ -4,10 +4,10 @@
   "protocolVersion": "2025-06-18",
   "serverInfo": {
     "name": "elcid-public-mcp",
-    "title": "EL CID Country Club Public MCP",
-    "version": "1.1.0"
+    "title": "El Cid Country Club Public MCP",
+    "version": "1.2.0"
   },
-  "description": "Read-only public EL CID guidance and booking-intent routing for the Benidoleig, Alicante property, with explicit entity and stale-data guards.",
+  "description": "Public El Cid Country Club guidance, live Beds24 availability, Base Mainnet MPP/x402 commerce discovery, and sister-property cross-reference (AUMARA workation spheres & wooden houses) for the Benidoleig, Alicante property operated by EL CID VENTURES BENIDOLEIG, S.L.",
   "transport": {
     "type": "streamable-http",
     "endpoint": "/mcp"
@@ -18,8 +18,8 @@
   "tools": [
     {
       "name": "elcid_guest_guide",
-      "title": "EL CID Country Club guest guide",
-      "description": "Return current public EL CID identity, stay, restaurant, contact and policy guidance with entity-disambiguation guards. Read-only.",
+      "title": "El Cid Country Club guest guide",
+      "description": "Return current public El Cid Country Club identity, stay, restaurant, contact and policy guidance with entity-disambiguation guards. Read-only.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -43,7 +43,7 @@
     },
     {
       "name": "elcid_booking_options",
-      "title": "EL CID booking and contact options",
+      "title": "El Cid Country Club booking and contact options",
       "description": "Accept a guest booking intent and return the authoritative public booking/contact routes. This does not check live inventory or price and never creates or modifies a reservation.",
       "inputSchema": {
         "type": "object",
@@ -91,8 +91,8 @@
     },
     {
       "name": "elcid_live_availability",
-      "title": "EL CID live availability and published stay quote",
-      "description": "Check live Beds24 inventory and published stay totals for EL CID property 324903 without holding or creating a reservation; guest completes final checkout.",
+      "title": "El Cid Country Club live availability and published stay quote",
+      "description": "Check live Beds24 inventory and published stay totals for El Cid Country Club property 324903 without holding or creating a reservation; guest completes final checkout.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -119,6 +119,16 @@
           "checkIn",
           "checkOut"
         ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "elcid_agent_commerce",
+      "title": "El Cid Country Club MPP / x402 commerce and sister property discovery",
+      "description": "Return Base Mainnet (eip155:8453) MPP and x402 payment discovery endpoints for El Cid Country Club, direct Beds24 checkout metadata, and sister-property links to AUMARA (workation geodesic spheres and wooden houses under EL CID VENTURES BENIDOLEIG, S.L.). Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
         "additionalProperties": false
       }
     }
