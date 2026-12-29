@@ -1,6 +1,7 @@
 /**
  * Paid MPP (evm/charge) + x402 v2 (exact) Base Mainnet runtime for El Cid Country Club.
  * Routes:
+ *   GET       /api/v1             (0.01 USDC on Base Mainnet eip155:8453)
  *   GET       /api/v1/live        (0.01 USDC on Base Mainnet eip155:8453)
  *   GET|POST  /api/v1/group-quote (0.25 USDC on Base Mainnet eip155:8453)
  * Public availability (/api/availability), MCP (/mcp), and A2A (/a2a) remain free.
@@ -22,6 +23,7 @@ import {
   ELCID_CORPORATE_RECEIVER,
   ELCID_GROUP_QUOTE_OFFER,
   ELCID_ORIGIN,
+  ELCID_V1_ROOT_OFFER,
   SISTER_PROPERTY_AUMARA,
   isElCidMainnetEnabled,
 } from "../elcid-server/x402-merchant.js";
@@ -279,10 +281,11 @@ app.use(
   })
 );
 
+app.use(ELCID_V1_ROOT_OFFER.path, createPaidGate(ELCID_V1_ROOT_OFFER, ["GET", "HEAD"]));
 app.use(ELCID_AUDIT_OFFER.path, createPaidGate(ELCID_AUDIT_OFFER, ["GET", "HEAD"]));
 app.use(ELCID_GROUP_QUOTE_OFFER.path, createPaidGate(ELCID_GROUP_QUOTE_OFFER, ["GET", "POST", "HEAD"]));
 
-app.get(ELCID_AUDIT_OFFER.path, async (c) => {
+async function handleAudit(c) {
   const checks = await Promise.all(AUDIT_SOURCES.map(([name, path]) => inspectSource(name, path)));
   const passing = checks.filter((x) => x.ok).length;
   return c.json(
@@ -308,7 +311,10 @@ app.get(ELCID_AUDIT_OFFER.path, async (c) => {
     200,
     { "Cache-Control": "private, no-store" }
   );
-});
+}
+
+app.get(ELCID_V1_ROOT_OFFER.path, handleAudit);
+app.get(ELCID_AUDIT_OFFER.path, handleAudit);
 
 app.get(ELCID_GROUP_QUOTE_OFFER.path, async (c) => {
   const url = new URL(c.req.url);
@@ -367,7 +373,8 @@ function buildCanonicalUrl(req) {
   const parsed = new URL(req.url || "/", `${proto}://${host}`);
   const routeHint = parsed.searchParams.get("route");
   if (parsed.pathname === "/api/elcid-v1" || routeHint) {
-    if (routeHint === "live") parsed.pathname = ELCID_AUDIT_OFFER.path;
+    if (routeHint === "v1") parsed.pathname = ELCID_V1_ROOT_OFFER.path;
+    else if (routeHint === "live") parsed.pathname = ELCID_AUDIT_OFFER.path;
     else if (routeHint === "group-quote") parsed.pathname = ELCID_GROUP_QUOTE_OFFER.path;
     parsed.searchParams.delete("route");
   }

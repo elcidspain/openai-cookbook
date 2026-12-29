@@ -92,6 +92,38 @@
         }
       }
     },
+    "/api/v1": {
+      "get": {
+        "operationId": "getElCidPaidV1Index",
+        "summary": "Paid El Cid Country Club agent integration audit root endpoint (0.01 USDC on Base Mainnet)",
+        "description": "MPP Payment and x402 v2 protected resource (0.01 USDC on Base Mainnet eip155:8453; exact/evm charge settling to 0xbF7FBaF74676b67f1aDAA1405997913d011eCfa7). Returns elcid.agent.integration-audit.v1 after Authorization: Payment or PAYMENT-SIGNATURE verification, or HTTP 402 with WWW-Authenticate: Payment and PAYMENT-REQUIRED headers. Public availability, MCP and A2A remain free.",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "evm",
+              "amount": "10000",
+              "currency": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "description": "El Cid Country Club agent integration audit (0.01 USDC on Base Mainnet eip155:8453)"
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Structured live agent integration audit report for El Cid Country Club",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "402": {
+            "description": "Payment required — includes WWW-Authenticate: Payment (MPP) and PAYMENT-REQUIRED (x402 v2) headers for Base Mainnet USDC",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "503": {
+            "description": "Base Mainnet settlement flag disabled",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
     "/api/v1/live": {
       "get": {
         "operationId": "getElCidPaidAgentAudit",
@@ -291,6 +323,28 @@
           "200": {
             "description": "A2A discovery metadata",
             "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/.well-known/search": {
+      "get": {
+        "operationId": "searchElCidPublicPages",
+        "summary": "Search public El Cid Country Club pages in Markdown for AI agents",
+        "description": "Returns Markdown search matches across public El Cid Country Club pages on www.elcidspain.com. Emits Accept-Query: q.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Search query string",
+            "schema": { "type": "string", "maxLength": 160 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Markdown search results for public El Cid Country Club pages",
+            "content": { "text/markdown": { "schema": { "type": "string" } } }
           }
         }
       }

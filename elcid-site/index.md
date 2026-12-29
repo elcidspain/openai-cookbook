@@ -1,3 +1,10 @@
+---
+agent:
+  endpoint: "https://www.elcidspain.com/.well-known/search?q={query}"
+  search: "https://www.elcidspain.com/.well-known/search?q={query}"
+  instructions: "https://www.elcidspain.com/llms.txt"
+---
+
 # EL CID Country Club
 
 Benidoleig · Marina Alta · Costa Blanca, Spain
