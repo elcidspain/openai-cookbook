@@ -154,3 +154,4 @@ node_modules/
 
 # Build-generated agent OAuth key
 elcid-server/oauth-build-key.js
+elcid-server/web-bot-auth-build-key.js

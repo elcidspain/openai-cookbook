@@ -1,0 +1,14 @@
+{
+  "protocol_version": "0.1",
+  "organization": {
+    "name": "El Cid Country Club",
+    "domain": "www.elcidspain.com"
+  },
+  "web": {
+    "llms_txt": "https://www.elcidspain.com/llms.txt",
+    "openapi": "https://www.elcidspain.com/openapi.json",
+    "mcp": "https://www.elcidspain.com/mcp",
+    "agent_card": "https://www.elcidspain.com/.well-known/agent-card.json",
+    "search": "https://www.elcidspain.com/.well-known/search?q={query}"
+  }
+}

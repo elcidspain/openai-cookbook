@@ -22,6 +22,24 @@ const catalog = {
       ]
     },
     {
+      anchor: "https://www.elcidspain.com/.well-known/search",
+      "service-desc": [
+        { href: "https://www.elcidspain.com/openapi.json", type: "application/vnd.oai.openapi+json" }
+      ],
+      "service-doc": [
+        { href: "https://www.elcidspain.com/llms.txt", type: "text/plain" }
+      ]
+    },
+    {
+      anchor: "https://www.elcidspain.com/api/v1",
+      "service-desc": [
+        { href: "https://www.elcidspain.com/openapi.json", type: "application/vnd.oai.openapi+json" }
+      ],
+      "service-meta": [
+        { href: "https://www.elcidspain.com/.well-known/x402.json", type: "application/json" }
+      ]
+    },
+    {
       anchor: "https://www.elcidspain.com/api/v1/live",
       "service-desc": [
         { href: "https://www.elcidspain.com/openapi.json", type: "application/vnd.oai.openapi+json" }

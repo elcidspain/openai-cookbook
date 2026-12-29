@@ -15,6 +15,13 @@ export const ELCID_CORPORATE_RECEIVER = Object.freeze({
   facilitator: "https://facilitator.payai.network",
 });
 
+export const ELCID_V1_ROOT_OFFER = Object.freeze({
+  path: "/api/v1",
+  priceUsdc: "0.01",
+  priceAtomic: "10000",
+  description: "El Cid Country Club agent integration audit (0.01 USDC on Base Mainnet eip155:8453)",
+});
+
 export const ELCID_AUDIT_OFFER = Object.freeze({
   path: "/api/v1/live",
   priceUsdc: "0.01",

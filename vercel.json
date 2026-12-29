@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node scripts/configure-elcid-analytics.mjs && node scripts/generate-elcid-oauth-key.mjs",
+  "buildCommand": "node scripts/configure-elcid-analytics.mjs && node scripts/generate-elcid-web-bot-auth-key.mjs && node scripts/generate-elcid-oauth-key.mjs",
   "routes": [
     {
       "src": "^/.*$",
@@ -172,6 +172,10 @@
       "dest": "/api/elcid-agent-protected"
     },
     {
+      "src": "^/api/v1$",
+      "dest": "/api/elcid-v1?route=v1"
+    },
+    {
       "src": "^/api/v1/live$",
       "dest": "/api/elcid-v1?route=live"
     },
@@ -197,6 +201,14 @@
     {
       "src": "^/\\.well-known/api-catalog$",
       "dest": "/api/elcid-api-catalog"
+    },
+    {
+      "src": "^/\\.well-known/search$",
+      "dest": "/api/elcid-agent-search"
+    },
+    {
+      "src": "^/\\.well-known/http-message-signatures-directory$",
+      "dest": "/api/elcid-web-bot-auth-directory"
     },
     {
       "src": "^/(?:legal\\.html|privacy\\.html|cookies\\.html|google13769a27c43ffe0b\\.html)$",
