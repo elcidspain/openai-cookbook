@@ -57,7 +57,7 @@
       }
     },
     {
-      "src": "^/staff/(index\\.html|styles\\.css|app\\.js|bootfix231\\.js|patch\\.js|legacy\\.js|planner23-guard\\.js|planner23\\.js|planner23-unguard\\.js|booking-push\\.js|sw\\.js|manifest\\.webmanifest|icon\\.svg|fix\\.html)$",
+      "src": "^/staff/(index\\.html|styles\\.css|app\\.js|bootfix231\\.js|patch\\.js|legacy\\.js|planner23-guard\\.js|planner23\\.js|planner23-unguard\\.js|booking-push\\.js|houses\\.js|sw\\.js|manifest\\.webmanifest|icon\\.svg|fix\\.html)$",
       "dest": "/staff/$1",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow",

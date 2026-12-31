@@ -1,5 +1,5 @@
-const CACHE='aumara-staff-pwa-v2.3.1-booking-push3';
-const SHELL=['/staff/','/staff/index.html','/staff/styles.css?v=231','/staff/app.js?v=233','/staff/bootfix231.js?v=231','/staff/patch.js?v=231','/staff/legacy.js?v=231','/staff/planner23-guard.js?v=232','/staff/planner23.js?v=232','/staff/planner23-unguard.js?v=232','/staff/booking-push.js?v=233','/staff/manifest.webmanifest','/staff/icon.svg'];
+const CACHE='aumara-staff-pwa-v2.3.1-houses1';
+const SHELL=['/staff/','/staff/index.html','/staff/styles.css?v=231','/staff/app.js?v=233','/staff/bootfix231.js?v=231','/staff/patch.js?v=231','/staff/legacy.js?v=231','/staff/planner23-guard.js?v=232','/staff/planner23.js?v=232','/staff/planner23-unguard.js?v=232','/staff/booking-push.js?v=233','/staff/houses.js?v=1','/staff/manifest.webmanifest','/staff/icon.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
 });
