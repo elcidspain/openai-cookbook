@@ -50,6 +50,7 @@
     <section id="app" class="hidden">
       <nav class="tabs">
         <button class="tab active" data-tab="home">Сегодня</button>
+        <button class="tab" data-tab="houses">Дома</button>
         <span id="ownerTabs" style="display:contents">
           <button class="tab" data-tab="team">Команда <span id="teamCount"></span></button>
           <button class="tab" data-tab="finance">Финансы</button>
@@ -66,6 +67,7 @@
 
         <section id="sec-home" class="section">
           <div class="section-head"><h2>Сегодня</h2><span class="syncnote">локальный срез + фон</span></div>
+          <div id="housesToday"></div>
           <div id="homeBody"></div>
           <div id="bookingPushPanel" class="panel" style="margin-top:16px;scroll-margin-top:12px">
             <div class="section-head"><h2>Новые бронирования</h2><button class="btn sm alt" type="button" id="bookingPushRefresh">Обновить</button></div>
@@ -78,6 +80,11 @@
             <div id="bookingPushList" aria-live="polite"></div>
             <p class="small muted">События Beds24 с момента подключения, не полный календарь и не подтверждение оплаты.</p>
           </div>
+        </section>
+
+        <section id="sec-houses" class="section hidden">
+          <div class="section-head"><h2>Дома</h2><div class="row"><span id="housesNote" class="syncnote" role="status"></span><button id="housesRefresh" class="btn sm alt" type="button">Обновить</button></div></div>
+          <div id="housesBody"></div>
         </section>
 
         <section id="sec-team" class="section hidden">
@@ -131,8 +138,9 @@
   <script src="/staff/planner23.js?v=232" defer></script>
   <script src="/staff/planner23-unguard.js?v=232" defer></script>
   <script src="/staff/booking-push.js?v=233" defer></script>
+  <script src="/staff/houses.js?v=1" defer></script>
   <script>
-    if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/staff/sw.js?v=233').catch(()=>{}));}
+    if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/staff/sw.js?v=235').catch(()=>{}));}
   </script>
 </body>
 </html>

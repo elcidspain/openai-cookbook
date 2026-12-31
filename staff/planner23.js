@@ -50,7 +50,7 @@
 
   function ensureSection(name,title,note){const main=document.querySelector('#app .main');let sec=document.getElementById('sec-'+name);if(!sec){sec=document.createElement('section');sec.id='sec-'+name;sec.className='section hidden';main.appendChild(sec)}sec.innerHTML=`<div class="section-head"><h2>${title}</h2><span class="syncnote" id="${name}Note">${note||''}</span></div><div id="${name}Body"></div>`;return sec}
   function tab(name,label){const nav=document.querySelector('#app .tabs');let b=nav.querySelector(`[data-tab="${name}"]`);if(!b){b=document.createElement('button');b.className='tab';b.dataset.tab=name;b.textContent=label;b.onclick=()=>showTab(name)}else b.textContent=label;return b}
-  function reorderTabs(){const nav=document.querySelector('#app .tabs');if(!nav)return;const order=['home','schedule','all','calendar','chat','requests'];order.forEach(n=>{const b=nav.querySelector(`[data-tab="${n}"]`);if(b)nav.appendChild(b)});const owner=document.getElementById('ownerTabs');if(owner)nav.appendChild(owner);['tasks','audit','devices'].forEach(n=>{const b=nav.querySelector(`[data-tab="${n}"]`);if(b)nav.appendChild(b)})}
+  function reorderTabs(){const nav=document.querySelector('#app .tabs');if(!nav)return;const order=['home','houses','schedule','all','calendar','chat','requests'];order.forEach(n=>{const b=nav.querySelector(`[data-tab="${n}"]`);if(b)nav.appendChild(b)});const owner=document.getElementById('ownerTabs');if(owner)nav.appendChild(owner);['tasks','audit','devices'].forEach(n=>{const b=nav.querySelector(`[data-tab="${n}"]`);if(b)nav.appendChild(b)})}
   function ensureUi(){
     injectStyles();
     const nav=document.querySelector('#app .tabs');if(!nav)return;
