@@ -7,6 +7,7 @@
 - [Rooms and booking](https://www.elcidspain.com/#stay) — current accommodation options.
 - Language versions (chosen only by URL path): Spanish (default) https://www.elcidspain.com/, English https://www.elcidspain.com/en, German https://www.elcidspain.com/de, French https://www.elcidspain.com/fr, Dutch https://www.elcidspain.com/nl, Russian https://www.elcidspain.com/ru, Italian https://www.elcidspain.com/it
 - Legal, privacy and cookies pages are published in Spanish only.
+- [Full version for AI agents](https://www.elcidspain.com/llms-full.txt) — extended facts in llms-full.txt.
 
 ## Identity and disambiguation
 - EL CID Country Club here means the hospitality property in Benidoleig, Alicante, Spain.
